@@ -71,6 +71,7 @@ send") or add specific tools to the `deny` list in
 ## Sources covered
 
 - Gmail — unread / flagged in last 48h
+- Superhuman — unread / split-inbox / important in last 48h
 - Google Calendar — today + tomorrow
 - ClickUp — overdue, due today, stalled in-progress
 - Slack — DMs and @mentions awaiting reply

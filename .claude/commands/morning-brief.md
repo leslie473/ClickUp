@@ -44,9 +44,19 @@ Run these reads in parallel where possible:
 
 1. **Calendar** — today and tomorrow's events. Flag anything needing prep
    (external meetings, interviews, decisions, talks).
-2. **Email** — unread + flagged threads from the last 48 hours. For each,
-   classify: `needs-reply`, `fyi`, `noise`. For `needs-reply` items, draft a
-   short reply using `create_draft`. Reference the draft in the briefing.
+2. **Email — both accounts.** Cover Gmail AND Superhuman:
+   - **Gmail** (MCP `4a26040e-...`): use `search_threads` for unread +
+     flagged from the last 48h. Draft replies with `create_draft`.
+   - **Superhuman** (MCP `0cc66532-...`): use `query_email_and_calendar`
+     and `list_threads` for unread / split-inbox / important items from
+     the last 48h. Draft replies with `create_or_update_draft`; send with
+     `send_draft` only when the reply meets the "low-stakes" bar above.
+   - Dedupe: if the same thread shows up in both accounts (forwarded /
+     aliased), mention it once and note which account holds the canonical
+     thread.
+   - For each item, classify: `needs-reply`, `fyi`, `noise`. Drop `noise`.
+     For `needs-reply`, create a draft (and send if low-stakes) and
+     reference it in the briefing with the account name.
 3. **ClickUp** — overdue tasks assigned to me, tasks due today, and
    in-progress tasks that haven't moved in >5 days. Use
    `clickup_filter_tasks` / `clickup_search`. Do not change anything.
@@ -69,7 +79,8 @@ Post one Slack message to my own DM (`slack_send_message`) with this shape:
 - <time> <event> — <prep needed, if any>
 
 *📧 Email*
-- <sender / subject> — <one-line summary> [sent reply | draft created | no action]
+- [Gmail] <sender / subject> — <one-line summary> [sent reply | draft created | no action]
+- [Superhuman] <sender / subject> — <one-line summary> [sent reply | draft created | no action]
 - ...
 
 *✅ ClickUp*
