@@ -26,14 +26,29 @@ web. The schedule runs the `/morning-brief` slash command defined in
 1. In Claude Code on the web, open this repository.
 2. Make sure the MCP servers for Gmail, Google Calendar, ClickUp, and Slack
    are connected to the environment.
-3. Create a scheduled trigger (e.g. weekdays at 7:30am) whose prompt is:
+3. Set up the morning schedule (see below).
 
-   ```
-   /morning-brief
-   ```
+### Scheduling (daily at 9am)
 
-That's it — each morning the session will wake up, run the workflow, and
-post your brief to Slack.
+Scheduled triggers are configured in the Claude Code web UI, not in the
+repo — there's no file in here that turns this into a cron.
+
+1. Go to [claude.ai/code](https://claude.ai/code) and open this repo
+   (`leslie473/ClickUp`).
+2. Open the **Schedules** (a.k.a. Scheduled triggers) panel for the repo.
+3. Create a new schedule with:
+   - **Branch:** `claude/morning-priority-tool-JiGmE` (or `main` once
+     merged) — the branch must contain `.claude/commands/morning-brief.md`
+     and `.claude/settings.json`.
+   - **Time:** `9:00 AM` in your timezone, repeating **daily** (switch to
+     Mon–Fri if you don't want weekend briefs).
+   - **Prompt:** `/morning-brief`
+   - **MCP servers:** Gmail, Google Calendar, ClickUp, and Slack all
+     attached to the trigger's environment.
+4. Save. The first run will fire at the next 9am.
+
+To change the time, edit the schedule in the same UI — the prompt and
+permissions live in this repo and don't need to change.
 
 ### Permissions
 
