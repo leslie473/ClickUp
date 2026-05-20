@@ -15,7 +15,7 @@ ClickUp, Slack, and GitHub.
 | `/inbox-zero` | Aggressive label + archive sweep across Gmail and Superhuman; only `needs-reply` left in the inbox. | Manual (run mid-day) |
 | `/slack-triage` | Finds threads where you're the bottleneck, drafts replies in-channel. | Manual |
 | `/clickup-hygiene` | Finds orphaned / undated / stale / misplaced ClickUp tasks; auto-fixes obvious ones, reports the rest. | Weekly (Sunday 7pm) |
-| `/brain-dump` | Reads new messages in your `#brain-dump` Slack channel and turns them into ClickUp tasks in your Inbox list. | Hourly or daily |
+| `/brain-dump` | Reads new messages in your Slack self-DM starting with `dump:` and turns them into ClickUp tasks in your Inbox list. | Hourly or daily |
 | `/weekly-review` | Recap of the last 7 days: shipped, throughput, where time went, themes. | Friday 4pm |
 | `/follow-ups` | Finds emails you sent that got no reply; drafts polite nudges. **Never sends.** | Manual |
 
@@ -50,7 +50,7 @@ repo — there's no file in here that turns these into cron jobs.
    | Morning brief | `/morning-brief` | Daily 9:00 AM |
    | Evening wrap | `/evening-wrap` | Daily 6:00 PM |
    | Event prep | `/event-prep` | Daily 8:30 AM (optional) |
-   | Brain dump intake | `/brain-dump` | Hourly or daily (after you start using `#brain-dump`) |
+   | Brain dump intake | `/brain-dump` | Hourly or daily (DM yourself starting with `dump:`) |
    | ClickUp hygiene | `/clickup-hygiene` | Weekly, Sunday 7:00 PM |
    | Weekly review | `/weekly-review` | Friday 4:00 PM |
 
