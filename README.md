@@ -1,25 +1,28 @@
-# Morning Priority Tool
+# Priority Tools
 
-A scheduled Claude Code session that reads across email, calendar, ClickUp,
-and Slack each morning, decides what matters most, and posts a prioritized
-briefing to your Slack DM. It also creates Gmail drafts for messages that
-need a reply.
+A set of slash commands that run as Claude Code sessions to keep my day,
+inbox, and tasks under control across Gmail, Superhuman, Google Calendar,
+ClickUp, Slack, and GitHub.
 
-## What it does
+## Commands
 
-- **Reads** Gmail, Google Calendar, ClickUp, and Slack via their MCP servers.
-- **Replies** to low-stakes email directly; drafts (does not send) anything
-  sensitive, ambiguous, or customer/legal/financial.
-- **Adjusts** ClickUp due dates and **creates** new ClickUp tasks from
-  signals in email/Slack/calendar when the action is obvious.
-- **Delivers** a briefing to your Slack DM that lists everything it did
-  (so you can reverse anything) and everything it deliberately didn't.
+| Command | What it does | Suggested schedule |
+| --- | --- | --- |
+| `/morning-brief` | Top 3 today + calendar prep cards + email/ClickUp/Slack triage. Acts on low-stakes items, flags the rest. | Daily 9am |
+| `/evening-wrap` | What shipped, what slipped, tomorrow's setup, drafts waiting. | Daily 6pm |
+| `/inbox-zero` | Aggressive label + archive sweep across Gmail and Superhuman; only `needs-reply` left in the inbox. | Manual (run mid-day) |
+| `/slack-triage` | Finds threads where you're the bottleneck, drafts replies in-channel. | Manual |
+| `/weekly-review` | Recap of the last 7 days: shipped, throughput, where time went, themes. | Friday 4pm |
+| `/follow-ups` | Finds emails you sent that got no reply; drafts polite nudges. **Never sends.** | Manual |
+
+All commands live in [`.claude/commands/`](.claude/commands/). The
+permissions that allow each command to act live in
+[`.claude/settings.json`](.claude/settings.json).
 
 ## How it runs
 
-This repo is meant to be opened as a scheduled session on Claude Code on the
-web. The schedule runs the `/morning-brief` slash command defined in
-[`.claude/commands/morning-brief.md`](.claude/commands/morning-brief.md).
+This repo is opened as scheduled sessions on Claude Code on the web. Each
+slash command above can be wired to its own trigger.
 
 ### Setup
 
@@ -28,27 +31,32 @@ web. The schedule runs the `/morning-brief` slash command defined in
    are connected to the environment.
 3. Set up the morning schedule (see below).
 
-### Scheduling (daily at 9am)
+### Scheduling
 
 Scheduled triggers are configured in the Claude Code web UI, not in the
-repo — there's no file in here that turns this into a cron.
+repo — there's no file in here that turns these into cron jobs.
 
 1. Go to [claude.ai/code](https://claude.ai/code) and open this repo
    (`leslie473/ClickUp`).
-2. Open the **Schedules** (a.k.a. Scheduled triggers) panel for the repo.
-3. Create a new schedule with:
-   - **Branch:** `claude/morning-priority-tool-JiGmE` (or `main` once
-     merged) — the branch must contain `.claude/commands/morning-brief.md`
-     and `.claude/settings.json`.
-   - **Time:** `9:00 AM` in your timezone, repeating **daily** (switch to
-     Mon–Fri if you don't want weekend briefs).
-   - **Prompt:** `/morning-brief`
-   - **MCP servers:** Gmail, Google Calendar, ClickUp, and Slack all
-     attached to the trigger's environment.
-4. Save. The first run will fire at the next 9am.
+2. Open the **Schedules** panel for the repo.
+3. Create one trigger per command you want automated:
 
-To change the time, edit the schedule in the same UI — the prompt and
-permissions live in this repo and don't need to change.
+   | Trigger | Prompt | When |
+   | --- | --- | --- |
+   | Morning brief | `/morning-brief` | Daily 9:00 AM |
+   | Evening wrap | `/evening-wrap` | Daily 6:00 PM |
+   | Weekly review | `/weekly-review` | Friday 4:00 PM |
+
+   For each: set the **branch** to `claude/morning-priority-tool-JiGmE`
+   (or `main` once merged), and make sure Gmail, Superhuman, Google
+   Calendar, ClickUp, Slack, and GitHub MCP servers are attached.
+
+4. `/inbox-zero`, `/slack-triage`, and `/follow-ups` are best run
+   manually when you want them — open the repo in the web UI and run
+   the slash command in a new session.
+
+To change a time, edit the schedule in the UI — prompts and permissions
+live in this repo and don't need to change.
 
 ### Permissions
 
@@ -70,8 +78,11 @@ send") or add specific tools to the `deny` list in
 
 ## Sources covered
 
-- Gmail — unread / flagged in last 48h
-- Superhuman — unread / split-inbox / important in last 48h
-- Google Calendar — today + tomorrow
-- ClickUp — overdue, due today, stalled in-progress
-- Slack — DMs and @mentions awaiting reply
+- **Gmail** — read, draft, send, label
+- **Superhuman** — read, draft, send, update threads
+- **Google Calendar** — read, RSVP, create/update events
+- **ClickUp** — read, update due dates, create/move tasks, comment
+- **Slack** — read all channels you belong to, post to your own DM,
+  draft replies in other channels (never auto-posted)
+- **GitHub** — read repo activity (used by `/evening-wrap` and
+  `/weekly-review`)

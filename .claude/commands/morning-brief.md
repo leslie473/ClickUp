@@ -43,7 +43,8 @@ action you took visible so I can reverse it if needed.
 Run these reads in parallel where possible:
 
 1. **Calendar** — today and tomorrow's events. Flag anything needing prep
-   (external meetings, interviews, decisions, talks).
+   (external meetings, interviews, decisions, talks). For each meeting
+   today, build a **prep card** (see below).
 2. **Email — both accounts.** Cover Gmail AND Superhuman:
    - **Gmail** (MCP `4a26040e-...`): use `search_threads` for unread +
      flagged from the last 48h. Draft replies with `create_draft`.
@@ -77,6 +78,15 @@ Post one Slack message to my own DM (`slack_send_message`) with this shape:
 
 *📅 Calendar*
 - <time> <event> — <prep needed, if any>
+
+*🎯 Meeting prep (today only)*
+For each meeting today that has external attendees, a customer, an
+interview signal, or a decision in the title:
+- **<time> <event>** with <attendees>
+  - Last thread: <one-line summary of most recent email/Slack with these people>
+  - Related ClickUp: <task name + status, if any>
+  - Likely agenda / what they probably want: <one line>
+  - Your one-line prep: <what to walk in knowing>
 
 *📧 Email*
 - [Gmail] <sender / subject> — <one-line summary> [sent reply | draft created | no action]
