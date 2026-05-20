@@ -8,10 +8,12 @@ need a reply.
 ## What it does
 
 - **Reads** Gmail, Google Calendar, ClickUp, and Slack via their MCP servers.
-- **Creates** email drafts (does not send) for items that need a reply.
-- **Proposes** ClickUp changes (new due dates, new tasks) in the briefing —
-  doesn't apply them automatically.
-- **Delivers** the briefing as a Slack DM to yourself.
+- **Replies** to low-stakes email directly; drafts (does not send) anything
+  sensitive, ambiguous, or customer/legal/financial.
+- **Adjusts** ClickUp due dates and **creates** new ClickUp tasks from
+  signals in email/Slack/calendar when the action is obvious.
+- **Delivers** a briefing to your Slack DM that lists everything it did
+  (so you can reverse anything) and everything it deliberately didn't.
 
 ## How it runs
 
@@ -35,23 +37,21 @@ post your brief to Slack.
 
 ### Permissions
 
-`.claude/settings.json` pre-allows the read-only MCP calls plus
-`create_draft` (Gmail) and `slack_send_message` (so the brief can be posted),
-and explicitly denies anything that would send mail, mutate ClickUp, or
-trash threads. That way the scheduled run goes through without prompting
-but can't take destructive action.
+`.claude/settings.json` allows the agent to read, draft, send email,
+create/update ClickUp tasks, move due dates, RSVP to calendar events, and
+post to your Slack DM. It denies the few truly destructive actions:
+`clickup_delete_task`, `trash_thread`, `mark_spam`. The guardrails on
+what to send vs. draft live in the slash command prompt, not the
+permission layer.
 
 ## Changing the autonomy level
 
-Today: **digest + drafts only**.
+Today: **full autonomy with guardrails** (see "Mode" section in
+`.claude/commands/morning-brief.md`).
 
-To let it actually apply ClickUp changes (move due dates, create tasks),
-remove the relevant `clickup_*` entries from the `deny` list in
-`.claude/settings.json` and update the "Mode" section in
-`.claude/commands/morning-brief.md` to authorize those actions.
-
-To let it actually send email replies, remove `send_draft` from the deny
-list — but consider doing this only for specific labels, not blanket.
+To dial back, tighten the rules in that file (e.g. "draft only, never
+send") or add specific tools to the `deny` list in
+`.claude/settings.json`.
 
 ## Sources covered
 
