@@ -9,9 +9,13 @@ ClickUp, Slack, and GitHub.
 | Command | What it does | Suggested schedule |
 | --- | --- | --- |
 | `/morning-brief` | Top 3 today + calendar prep cards + email/ClickUp/Slack triage. Acts on low-stakes items, flags the rest. | Daily 9am |
+| `/morning-act` | Reads the latest morning brief and walks the "Needs your call" items, asking you to confirm each. **Manual only** (interactive). | Manual |
 | `/evening-wrap` | What shipped, what slipped, tomorrow's setup, drafts waiting. | Daily 6pm |
+| `/event-prep` | Deep prep cards for today's meetings: attendees, recent threads, related ClickUp, talking points. | Manual or daily 8:30am |
 | `/inbox-zero` | Aggressive label + archive sweep across Gmail and Superhuman; only `needs-reply` left in the inbox. | Manual (run mid-day) |
 | `/slack-triage` | Finds threads where you're the bottleneck, drafts replies in-channel. | Manual |
+| `/clickup-hygiene` | Finds orphaned / undated / stale / misplaced ClickUp tasks; auto-fixes obvious ones, reports the rest. | Weekly (Sunday 7pm) |
+| `/brain-dump` | Reads new messages in your `#brain-dump` Slack channel and turns them into ClickUp tasks in your Inbox list. | Hourly or daily |
 | `/weekly-review` | Recap of the last 7 days: shipped, throughput, where time went, themes. | Friday 4pm |
 | `/follow-ups` | Finds emails you sent that got no reply; drafts polite nudges. **Never sends.** | Manual |
 
@@ -45,6 +49,9 @@ repo — there's no file in here that turns these into cron jobs.
    | --- | --- | --- |
    | Morning brief | `/morning-brief` | Daily 9:00 AM |
    | Evening wrap | `/evening-wrap` | Daily 6:00 PM |
+   | Event prep | `/event-prep` | Daily 8:30 AM (optional) |
+   | Brain dump intake | `/brain-dump` | Hourly or daily (after you start using `#brain-dump`) |
+   | ClickUp hygiene | `/clickup-hygiene` | Weekly, Sunday 7:00 PM |
    | Weekly review | `/weekly-review` | Friday 4:00 PM |
 
    For each: set the **branch** to `claude/morning-priority-tool-JiGmE`
