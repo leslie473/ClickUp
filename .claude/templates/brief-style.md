@@ -138,4 +138,6 @@ not rely on them.
 - Redeploy to the same URL each day (path stable per weekday? no —
   each day gets its own file so you can go back). File paths:
   `.claude/artifacts/brief-YYYY-MM-DD-morning.html` and
-  `-evening.html`. These are local scratch files, not committed.
+  `-evening.html`. Commit and push each one after publishing — the
+  repo's stop hook requires no untracked files, so these are tracked,
+  not scratch.

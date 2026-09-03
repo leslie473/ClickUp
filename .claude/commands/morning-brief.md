@@ -126,6 +126,11 @@ After publishing the Artifact, post ONE short Slack DM to myself with:
    - `favicon`: `☕` (only on first publish; a redeploy omits it).
 5. Also include the "Actions I took" and "Needs your call" content —
    render them as their own sections on the page under DATA GAPS.
+6. Commit and push the artifact file: `git add` the new
+   `.claude/artifacts/brief-YYYY-MM-DD-morning.html`, commit it, and
+   push to the current branch. Do this every run — the repo's stop
+   hook rejects untracked files, so skipping this step blocks the
+   session from finishing cleanly.
 
 ### Slack DM (companion message)
 
