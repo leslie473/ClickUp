@@ -8,9 +8,9 @@ ClickUp, Slack, and GitHub.
 
 | Command | What it does | Suggested schedule |
 | --- | --- | --- |
-| `/morning-brief` | Top 3 today + calendar prep cards + email/ClickUp/Slack triage. Acts on low-stakes items, flags the rest. | Daily 9am |
+| `/morning-brief` | Publishes a designed HTML page (editorial style, see `.claude/templates/brief-style.md`) with headline, time bar, top three, overdue/due today, meeting prep, email review, data gaps. Pings your Slack DM with the link. Acts on low-stakes items, flags the rest. | Daily 9am |
 | `/morning-act` | Reads the latest morning brief and walks the "Needs your call" items, asking you to confirm each. **Manual only** (interactive). | Manual |
-| `/evening-wrap` | What shipped, what slipped, tomorrow's setup, drafts waiting. | Daily 6pm |
+| `/evening-wrap` | Publishes a designed HTML page (same style as the morning brief) with what shipped, what slipped, tomorrow's setup, drafts waiting, actions taken. Pings your Slack DM with the link. | Daily 6pm |
 | `/event-prep` | Deep prep cards for today's meetings: attendees, recent threads, related ClickUp, talking points. | Manual or daily 8:30am |
 | `/inbox-zero` | Aggressive label + archive sweep across Gmail and Superhuman; only `needs-reply` left in the inbox. | Manual (run mid-day) |
 | `/slack-triage` | Finds threads where you're the bottleneck, drafts replies in-channel. | Manual |

@@ -37,38 +37,61 @@ Run in parallel:
 - For tomorrow's tasks that have no due time but are tied to a calendar
   event, align them.
 
-## Briefing format
+## Deliverable
 
-Post to my Slack DM:
+The evening wrap is published as a **designed HTML Artifact** using the
+same editorial style as the morning brief. See
+[`.claude/templates/brief-style.md`](../templates/brief-style.md) for
+the visual spec — same tokens, same typography, same section rhythm,
+different sections.
+
+Evening page sections, in order:
+
+1. **Meta line** — `<Weekday>, <date> · wrapped <h:mm PM>`.
+2. **Headline** — one bold serif sentence with the day's key number(s)
+   in the accent color. E.g. "**7 tasks** shipped today, Leslie, but
+   three of tomorrow's five have no estimate — worth 15 minutes
+   tonight." or "You closed **4 loops** today. Nothing slipped."
+3. **Time bar** — actual hours logged today by category, if ClickUp
+   time entries are available; else planned vs. actual estimate.
+4. **Callout line** — one italic muted sentence flagging tomorrow's
+   biggest constraint.
+5. **SHIPPED TODAY** — numbered list of closed ClickUp tasks, merged
+   PRs, decisions made. Each with a category pill and hour estimate.
+6. **SLIPPED (RESCHEDULED)** — items you moved. Each: title, `old →
+   new` due date, one-line reason.
+7. **TOMORROW'S SETUP** — the "Your Day" two-column view but focused
+   on tomorrow only, plus a "Top 3 for tomorrow" list.
+8. **DRAFTS WAITING FOR YOU** — email drafts sitting in Gmail or
+   Superhuman that you didn't send.
+9. **ACTIONS I TOOK** — every mutation you made today (due date moves,
+   task creations, RSVPs, sent replies).
+10. **NEEDS YOUR CALL BEFORE BED** — the un-taken decisions.
+11. **Footer** — "Read-only view of ClickUp, Google Calendar, Gmail
+    and Superhuman (N tasks scanned)." + debug `<details>`.
+
+### Building & publishing
+
+1. Load [`.claude/templates/brief-style.md`](../templates/brief-style.md).
+2. Write to `.claude/artifacts/brief-YYYY-MM-DD-evening.html`.
+3. Publish via Artifact tool:
+   - `title`: `Evening wrap — <Weekday>`
+   - `description`: the headline, plain text.
+   - `favicon`: `🌙` (only on first publish).
+
+### Slack DM (companion message)
 
 ```
 *Evening wrap — <date>*
-
-*✅ Shipped today*
-- <task / PR / decision>
-- ...
-
-*⏭ Slipped (rescheduled)*
-- <task> due <old> → <new> (reason)
-- ...
-
-*🌅 Tomorrow's setup*
-- First meeting: <time> <event> — <prep needed tonight, if any>
-- Top 3 to tackle:
-  1. <item>
-  2. <item>
-  3. <item>
-
-*📧 Drafts waiting for you*
-- [Gmail] <sender / subject>
-- [Superhuman] <sender / subject>
+<headline sentence>
+<artifact URL>
 
 *🛠 Actions I took*
-- Moved ClickUp "X" <old> → <new>
 - ...
 
 *❓ Needs your call before bed*
-- <thing>
+- ...
 ```
 
-Keep it short — under 60s to read. If nothing shipped, say so honestly.
+Drop empty sections. If nothing shipped, say so honestly on the page,
+not in the DM.

@@ -64,56 +64,87 @@ Run these reads in parallel where possible:
 4. **Slack** — DMs and @mentions in the last 24h that are unread or
    unanswered. Note who's waiting on me.
 
-## Briefing format
+## Deliverable
 
-Post one Slack message to my own DM (`slack_send_message`) with this shape:
+The morning brief is published as a **designed HTML Artifact** — an
+editorial-style page with a headline, a time-allocation bar, "Top three
+today", overdue/due today lists, meeting prep, an email review, and a
+data gaps section. See [`.claude/templates/brief-style.md`](../templates/brief-style.md)
+for the exact layout, tokens, typography, and section order — follow it.
+
+After publishing the Artifact, post ONE short Slack DM to myself with:
+1. The headline sentence from the page (one line).
+2. The Artifact link.
+3. The "Actions I took" and "Needs your call" bullet lists (these are
+   the parts I might want to skim on my phone without opening the page).
+
+### Building the Artifact
+
+1. Load [`.claude/templates/brief-style.md`](../templates/brief-style.md)
+   before drafting HTML. Follow its section order and design tokens.
+2. Compose the page as a single self-contained HTML file at
+   `.claude/artifacts/brief-YYYY-MM-DD-morning.html` (create the
+   directory if needed). No external CSS/JS beyond fonts from
+   fonts.googleapis.com.
+3. Data to include (populate from the reads):
+   - **Headline** — one sentence, natural English, with the day's most
+     important number(s) in the accent color. Examples of what to lead
+     with: total committed hours vs open hours; number of overdue
+     items; first meeting time; whether there's a hard external
+     deadline today.
+   - **Time bar** — sum estimated hours (ClickUp `time_estimate` where
+     present, your best guess otherwise) by category tag (Client,
+     Business, Volunteer, Personal). Show the "N hr focus" tick at
+     the amount of open (non-meeting) time between 9am and 5pm.
+   - **Callout line** — flag data quality (e.g. "10 of 15 have no
+     ClickUp estimate — those hours are my guess (marked est.).").
+   - **YOUR DAY** columns — today's schedule from Google Calendar +
+     tomorrow's. All-day events on one line under the columns.
+   - **TOP THREE TODAY** — three picks. Prefer: hard external
+     deadline > overdue+high > due today > start-soon-so-not-rushed.
+     Each shows pill tags (Overdue, category, priority), list name +
+     hour estimate, one italic muted "why" line.
+   - **OVERDUE** — up to ~13 items, oldest/most-critical first,
+     with total hour estimate at the section header. Add "Plus N
+     older items..." footnote for the tail.
+   - **DUE TODAY** — same shape, sub-header with category dots + hour
+     breakdown.
+   - **START SOON** — 3–5 items in the next 2–4 days that need prep.
+   - **EMAIL REVIEW** — top ~8 threads from both Gmail and Superhuman
+     with `Important` and `Reply thread` pills where applicable. End
+     with "N newsletters/notifications skipped".
+   - **DATA GAPS** — tasks with no estimate; items still in "idea" /
+     Inbox status; anything else worth flagging as unreliable.
+   - **Footer** — "Read-only view of ClickUp, Google Calendar, Gmail
+     and Superhuman (N active tasks scanned)." plus a collapsed
+     `<details>` "Debug log" summarizing which tools you called and
+     any errors.
+4. Publish the Artifact:
+   - `title`: `Morning brief — <Weekday>` (e.g. "Morning brief —
+     Thursday")
+   - `description`: the headline sentence with markup stripped.
+   - `favicon`: `☕` (only on first publish; a redeploy omits it).
+5. Also include the "Actions I took" and "Needs your call" content —
+   render them as their own sections on the page under DATA GAPS.
+
+### Slack DM (companion message)
+
+Keep it short — the page is the deliverable, this is the ping:
 
 ```
 *Morning brief — <date>*
-
-*🔝 Top 3 today*
-1. <item> — <why it's #1, what to do, time estimate>
-2. ...
-3. ...
-
-*📅 Calendar*
-- <time> <event> — <prep needed, if any>
-
-*🎯 Meeting prep (today only)*
-For each meeting today that has external attendees, a customer, an
-interview signal, or a decision in the title:
-- **<time> <event>** with <attendees>
-  - Last thread: <one-line summary of most recent email/Slack with these people>
-  - Related ClickUp: <task name + status, if any>
-  - Likely agenda / what they probably want: <one line>
-  - Your one-line prep: <what to walk in knowing>
-
-*📧 Email*
-- [Gmail] <sender / subject> — <one-line summary> [sent reply | draft created | no action]
-- [Superhuman] <sender / subject> — <one-line summary> [sent reply | draft created | no action]
-- ...
-
-*✅ ClickUp*
-- Due today: <task>
-- Stalled: <task> (no movement since <date>)
-
-*💬 Slack waiting on me*
-- <person>: <one-line summary> — <link>
+<headline sentence, plain text>
+<artifact URL>
 
 *🛠 Actions I took*
-- Sent reply to <sender> re: <subject>
-- Moved ClickUp "X" due date <old> → <new> (reason)
-- Created ClickUp task "Y" from email from <sender>, due <date>
 - ...
 
 *❓ Needs your call*
-- <thing I deliberately didn't act on, with the question>
 - ...
 ```
 
-Keep the whole message scannable in under ~60 seconds. Cut ruthlessly — if
-something isn't in the top tier of importance, leave it out rather than
-padding the brief.
+If there's nothing under Actions or Needs your call, drop those
+sections rather than showing empty headers.
 
 ## Resolving "me"
 
