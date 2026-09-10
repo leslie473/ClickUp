@@ -15,9 +15,11 @@ item. Don't schedule it.
 
 You may take any action the morning brief proposes, after I confirm it,
 including: sending email, creating/moving/updating ClickUp tasks,
-RSVPing to calendar events, posting Slack messages in my DM. Same hard
-denies as elsewhere: no delete, no trash, no spam, no posting in other
-channels.
+RSVPing to calendar events, posting the run summary to my own Slack DM.
+Same hard denies as elsewhere: no delete, no trash, no spam, no posting
+in other channels — and no `slack_send_message` to anyone but myself;
+if an approved item is a Slack reply to someone else, create it with
+`slack_send_message_draft` instead and tell me it's ready to send.
 
 ## Workflow
 
