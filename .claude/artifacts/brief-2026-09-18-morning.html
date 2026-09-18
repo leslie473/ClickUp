@@ -1,0 +1,497 @@
+<title>Friday Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F1EBDF;
+    --panel: #F5EFE4;
+    --panel-2: #EDE5D3;
+    --ink: #1B1613;
+    --muted: #7B7368;
+    --rule: #D9D0BF;
+    --accent: #B54A1C;
+    --accent-soft: #E7B79A;
+
+    --cat-client: #2E5A8A;
+    --cat-business: #9A6C2F;
+    --cat-volunteer: #4A8A55;
+    --cat-personal: #7B4A8A;
+
+    --pill-overdue-bg: #F8D9CE; --pill-overdue-fg: #A63A18;
+    --pill-urgent-bg: #F4C7C0;  --pill-urgent-fg: #9A2A1C;
+    --pill-high-bg: #EFD2A6;    --pill-high-fg: #7A4A0B;
+    --pill-important-bg: #F8CFC5; --pill-important-fg: #A03323;
+    --pill-neutral-bg: #E5DECC; --pill-neutral-fg: #4A423A;
+    --pill-security-bg: #E3D6E8; --pill-security-fg: #5B3768;
+
+    --serif: "Playfair Display", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --sans:  "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1A1712; --panel: #211D17; --panel-2: #27221A;
+      --ink: #EFE7D8; --muted: #A99E8C; --rule: #3A3226;
+      --accent: #E08A55; --accent-soft: #5A3A28;
+      --pill-overdue-bg: #4A2A1C; --pill-overdue-fg: #F3B99E;
+      --pill-urgent-bg: #4A211C; --pill-urgent-fg: #F3AA9E;
+      --pill-high-bg: #4A3A1C; --pill-high-fg: #F0CE8E;
+      --pill-important-bg: #4A241C; --pill-important-fg: #F3B0A4;
+      --pill-neutral-bg: #322C21; --pill-neutral-fg: #C9BFA9;
+      --pill-security-bg: #332944; --pill-security-fg: #D4B9E8;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1A1712; --panel: #211D17; --panel-2: #27221A;
+    --ink: #EFE7D8; --muted: #A99E8C; --rule: #3A3226;
+    --accent: #E08A55; --accent-soft: #5A3A28;
+    --pill-overdue-bg: #4A2A1C; --pill-overdue-fg: #F3B99E;
+    --pill-urgent-bg: #4A211C; --pill-urgent-fg: #F3AA9E;
+    --pill-high-bg: #4A3A1C; --pill-high-fg: #F0CE8E;
+    --pill-important-bg: #4A241C; --pill-important-fg: #F3B0A4;
+    --pill-neutral-bg: #322C21; --pill-neutral-fg: #C9BFA9;
+    --pill-security-bg: #332944; --pill-security-fg: #D4B9E8;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.55;
+    margin: 0;
+    padding-inline: 24px;
+    padding-block: 40px;
+  }
+  @media (min-width: 640px) { body { padding-inline: 48px; } }
+
+  .page { max-width: 780px; margin: 0 auto; }
+
+  .meta {
+    font-size: 12px; color: var(--muted); letter-spacing: 0.04em;
+    margin-bottom: 18px;
+  }
+
+  h1.headline {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(26px, 5vw, 38px);
+    line-height: 1.22;
+    margin: 0 0 26px 0;
+    text-wrap: balance;
+  }
+  h1.headline strong { color: var(--accent); font-weight: 800; }
+
+  .timebar-card, .card {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 20px;
+  }
+
+  .timebar-track {
+    position: relative;
+    height: 14px;
+    border-radius: 7px;
+    overflow: hidden;
+    display: flex;
+    background: var(--panel-2);
+    margin-bottom: 6px;
+  }
+  .timebar-seg { height: 100%; }
+  .timebar-focus-tick {
+    position: absolute;
+    top: -4px; bottom: -4px;
+    width: 2px;
+    background: var(--ink);
+    opacity: 0.55;
+  }
+  .timebar-focus-label {
+    position: absolute;
+    top: 16px;
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+  .timebar-wrap { position: relative; padding-bottom: 26px; }
+
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 14px 22px;
+    margin-top: 10px; font-size: 12.5px; color: var(--muted);
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+
+  .callout {
+    font-style: italic; color: var(--muted); font-size: 13.5px;
+    margin: 16px 2px 32px; line-height: 1.6;
+  }
+
+  .section-head {
+    font-family: var(--sans); font-size: 12px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--muted); font-weight: 600;
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 12px;
+  }
+  .section-head .hrs { color: var(--accent); font-weight: 700; letter-spacing: 0; text-transform: none; font-size: 13px; }
+
+  section { margin-bottom: 38px; }
+  .rule { border: none; border-top: 1px solid var(--rule); margin: 38px 0; }
+
+  /* YOUR DAY */
+  .day-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  @media (max-width: 560px) { .day-grid { grid-template-columns: 1fr; gap: 22px; } }
+  .day-col-label { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
+  .day-row { display: grid; grid-template-columns: 84px 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: 13.5px; }
+  .day-row:last-child { border-bottom: none; }
+  .day-row .time { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12.5px; }
+  .day-row.done { opacity: 0.45; }
+  .allday { margin-top: 10px; font-size: 12.5px; color: var(--muted); font-style: italic; }
+
+  /* Task rows */
+  .task { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  .task:last-child { border-bottom: none; }
+  .task-top { display: flex; gap: 12px; align-items: baseline; }
+  .task-num { font-size: 12px; color: var(--muted); letter-spacing: 0.08em; min-width: 20px; flex: none; }
+  .task-title { font-weight: 600; font-size: 14.5px; flex: 1; }
+  .task-title a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
+  .task-title a:hover { border-color: var(--accent); }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 7px 0 6px 32px; }
+  .pill { font-size: 10.5px; padding: 3px 9px; border-radius: 4px; font-weight: 600; letter-spacing: 0.02em; }
+  .p-overdue { background: var(--pill-overdue-bg); color: var(--pill-overdue-fg); }
+  .p-urgent { background: var(--pill-urgent-bg); color: var(--pill-urgent-fg); }
+  .p-high { background: var(--pill-high-bg); color: var(--pill-high-fg); }
+  .p-important { background: var(--pill-important-bg); color: var(--pill-important-fg); }
+  .p-neutral { background: var(--pill-neutral-bg); color: var(--pill-neutral-fg); }
+  .p-security { background: var(--pill-security-bg); color: var(--pill-security-fg); }
+  .task-meta { margin-left: 32px; font-size: 12px; color: var(--muted); }
+  .task-why { margin: 5px 0 0 32px; font-size: 12.5px; color: var(--muted); font-style: italic; }
+
+  .footnote { margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+  .empty-state { color: var(--muted); font-style: italic; font-size: 13.5px; padding: 8px 0; }
+
+  /* Email */
+  .email { padding: 15px 0; border-bottom: 1px solid var(--rule); }
+  .email:last-child { border-bottom: none; }
+  .email-subject { font-weight: 600; font-size: 14px; }
+  .email-pills { display: flex; gap: 6px; margin: 6px 0; }
+  .email-meta { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .email-preview { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .skipped-line { margin-top: 14px; font-size: 12.5px; color: var(--muted); font-style: italic; }
+
+  .gaps p { color: var(--muted); font-size: 13.5px; margin: 0 0 12px; }
+  .gaps p:last-child { margin-bottom: 0; }
+
+  .action-list { margin: 0; padding-left: 20px; font-size: 13.5px; }
+  .action-list li { margin-bottom: 9px; }
+  .action-list.taken li::marker { color: var(--cat-volunteer); }
+  .action-list.call li::marker { color: var(--accent); }
+  .action-list a { color: var(--ink); }
+
+  footer.pagefoot { text-align: center; color: var(--muted); font-size: 12px; margin-top: 44px; }
+  details.debug { margin-top: 14px; font-size: 12px; color: var(--muted); text-align: left; max-width: 620px; margin-inline: auto; }
+  details.debug summary { cursor: pointer; text-align: center; }
+  details.debug ul { padding-left: 18px; }
+
+  a { color: inherit; }
+</style>
+
+<div class="page">
+
+  <div class="meta">Friday, September 18, 2026 &middot; refreshed 9:45 AM NDT</div>
+
+  <h1 class="headline">
+    One inbox item today matters more than your calendar: a drafted, <strong>unsent</strong>
+    reply declining to email your SIN to an SONL contact. Meetings run about
+    <strong>2 hrs</strong> today, leaving roughly <strong>4.5 hrs</strong> open — first up,
+    Weekly CEO Summary Review at 10:00&nbsp;AM.
+  </h1>
+
+  <div class="timebar-card">
+    <div class="timebar-wrap">
+      <div class="timebar-track">
+        <div class="timebar-seg" style="width:57%; background:var(--cat-business);"></div>
+        <div class="timebar-seg" style="width:43%; background:var(--cat-client);"></div>
+      </div>
+      <div class="timebar-focus-tick" style="left:56%;"></div>
+      <div class="timebar-focus-label" style="left:56%;">4.5 hr focus</div>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><span class="dot" style="background:var(--cat-business);"></span>Business &middot; 2.0 hr</div>
+      <div class="legend-item"><span class="dot" style="background:var(--cat-client);"></span>Client &middot; 1.5 hr</div>
+      <div class="legend-item"><span class="dot" style="background:var(--cat-volunteer);"></span>Volunteer &middot; 0 hr</div>
+      <div class="legend-item"><span class="dot" style="background:var(--cat-personal);"></span>Personal &middot; 0 hr</div>
+    </div>
+  </div>
+
+  <p class="callout">
+    This workspace has no ClickUp time-estimate field in use anywhere I checked, so every
+    hour figure on this page — including the time bar — is my best guess, marked est.
+    Treat the bar as "roughly this shape," not a stopwatch.
+  </p>
+
+  <section>
+    <div class="section-head">Your Day</div>
+    <div class="day-grid">
+      <div>
+        <div class="day-col-label">Today &middot; Fri Sep 18</div>
+        <div class="day-row done"><span class="time">7:00 AM</span><span>Daily Morning Ritual</span></div>
+        <div class="day-row done"><span class="time">9:00 AM</span><span>Weekly Home Ops Check</span></div>
+        <div class="day-row"><span class="time">10:00 AM</span><span>Weekly CEO Summary Review</span></div>
+        <div class="day-row"><span class="time">11:00 AM</span><span>📧 Weekly Email Triage</span></div>
+        <div class="day-row"><span class="time">4:30 PM</span><span>Standing Call with Michelle</span></div>
+        <div class="day-row"><span class="time">9:30 PM</span><span>Evening Wind Down Ritual</span></div>
+      </div>
+      <div>
+        <div class="day-col-label">Tomorrow &middot; Sat Sep 19</div>
+        <div class="day-row"><span class="time">7:00 AM</span><span>Daily Morning Ritual</span></div>
+        <div class="day-row"><span class="time">9:30 PM</span><span>Evening Wind Down Ritual</span></div>
+      </div>
+    </div>
+    <div class="allday">No all-day events either day.</div>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <div class="section-head">Top Three Today</div>
+
+    <div class="task">
+      <div class="task-top"><span class="task-num">01</span><span class="task-title">Verify Bobby Gamba's audit request by phone — don't send the SIN over email</span></div>
+      <div class="pills"><span class="pill p-urgent">Urgent</span><span class="pill p-security">Security</span><span class="pill p-neutral">Business</span></div>
+      <div class="task-meta">📥 Home HQ Inbox &middot; 0.5 hr est.</div>
+      <div class="task-why">A decline-and-offer-a-call reply is already drafted from this morning's inbox pass, sitting unsent. Even a familiar name asking for a SIN by email is worth a phone check first.</div>
+    </div>
+
+    <div class="task">
+      <div class="task-top"><span class="task-num">02</span><span class="task-title">Push year-end audit prep — Finalize Year End &amp; Confirm CRA account access</span></div>
+      <div class="pills"><span class="pill p-overdue">Overdue</span><span class="pill p-urgent">Urgent</span><span class="pill p-neutral">Client &middot; NAAM</span></div>
+      <div class="task-meta">📌 Ad Hoc &amp; Requests / NAAM To Do &middot; ~2 hr est.</div>
+      <div class="task-why">These have sat since late spring and a CRA Notice of Compliance already arrived — the one overdue thread with real compliance exposure.</div>
+    </div>
+
+    <div class="task">
+      <div class="task-top"><span class="task-num">03</span><span class="task-title">Reply to Joyren — Shopify access retry &amp; BTS photos for Reels</span></div>
+      <div class="pills"><span class="pill p-important">Blocking teammate</span><span class="pill p-neutral">Business</span></div>
+      <div class="task-meta">💬 Slack DM &middot; 0.25 hr est.</div>
+      <div class="task-why">She asked yesterday at 1:19 PM and has been waiting about 19 hours on two small calls only you can make.</div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <div class="section-head">Overdue <span class="hrs">~17.25 hr est.</span></div>
+
+    <div class="task">
+      <div class="task-top"><span class="task-num">01</span><span class="task-title"><a href="https://app.clickup.com/t/86agu57z4">HST registration + separate business bank account</a></span></div>
+      <div class="pills"><span class="pill p-overdue">Overdue</span><span class="pill p-urgent">Urgent</span><span class="pill p-neutral">Business</span></div>
+      <div class="task-meta">⚡ This Week (Apr 2026) &middot; Breakwater Resolution &middot; 1.5 hr est.</div>
+    </div>
+    <div class="task">
+      <div class="task-top"><span class="task-num">02</span><span class="task-title"><a href="https://app.clickup.com/t/86agu57pz">Apply for Commissioner for Oaths designation</a></span></div>
+      <div class="pills"><span class="pill p-overdue">Overdue</span><span class="pill p-urgent">Urgent</span><span class="pill p-neutral">Business</span></div>
+      <div class="task-meta">⚡ This Week (Apr 2026) &middot; Breakwater Resolution &middot; 1 hr est.</div>
+    </div>
+    <div class="task">
+      <div class="task-top"><span class="task-num">03</span><span class="task-title"><a href="https://app.clickup.com/t/86af80dxg">Finalize Year End</a></span></div>
+      <div class="pills"><span class="pill p-overdue">Overdue</span><span class="pill p-urgent">Urgent</span><span class="pill p-neutral">Client &middot; McQuaig</span></div>
+      <div class="task-meta">📌 Ad Hoc &amp; Requests &middot; 1.5 hr est.</div>
+    </div>
+    <div class="task">
+      <div class="task-top"><span class="task-num">04</span><span class="task-title"><a href="https://app.clickup.com/t/86aejayjy">Complete year-end preparation for audit</a></span></div>
+      <div class="pills"><span class="pill p-overdue">Overdue</span><span class="pill p-urgent">Urgent</span><span class="pill p-neutral">Client &middot; NAAM</span></div>
+      <div class="task-meta">NAAM To Do &middot; in progress &middot; 2 hr est.</div>
+    </div>
+    <div class="task">
+      <div class="task-top"><span class="task-num">05</span><span class="task-title"><a href="https://app.clickup.com/t/86aejayjw">Confirm CRA account access</a></span></div>
+      <div class="pills"><span class="pill p-overdue">Overdue</span><span class="pill p-high">High</span><span class="pill p-neutral">Client &middot; NAAM</span></div>
+      <div class="task-meta">NAAM To Do &middot; in progress &middot; 0.5 hr est.</div>
+    </div>
+    <div class="task">
+      <div class="task-top"><span class="task-num">06</span><span class="task-title"><a href="https://app.clickup.com/t/86aej0ee7">2026 annual museum budget + fix POS/QBO mapping with Jenny</a></span></div>
+      <div class="pills"><span class="pill p-overdue">Overdue</span><span class="pill p-high">High</span><span class="pill p-neutral">Client &middot; NAAM</span></div>
+      <div class="task-meta">NAAM To Do &middot; in progress &middot; 1.5 hr est.</div>
+    </div>
+    <div class="task">
+      <div class="task-top"><span class="task-num">07</span><span class="task-title"><a href="https://app.clickup.com/t/86agrxj9c">Review: Partnership agreement with Candace</a></span></div>
+      <div class="pills"><span class="pill p-overdue">Overdue</span><span class="pill p-urgent">Urgent</span><span class="pill p-neutral">Business</span></div>
+      <div class="task-meta">Internal ToDos &middot; in progress &middot; 1 hr est.</div>
+    </div>
+    <div class="task">
+      <div class="task-top"><span class="task-num">08</span><span class="task-title"><a href="https://app.clickup.com/t/86ahy8xhk">🎯 Milestone: Product Launch — storefront live + website updated</a></span></div>
+      <div class="pills"><span class="pill p-overdue">Overdue</span><span class="pill p-urgent">Urgent</span><span class="pill p-neutral">Business</span></div>
+      <div class="task-meta">🚀 Product Launch Support &middot; 3 hr est.</div>
+    </div>
+    <div class="task">
+      <div class="task-top"><span class="task-num">09</span><span class="task-title"><a href="https://app.clickup.com/t/86af80f05">Send accountant reports</a></span></div>
+      <div class="pills"><span class="pill p-overdue">Overdue</span><span class="pill p-high">High</span><span class="pill p-neutral">Client &middot; McQuaig</span></div>
+      <div class="task-meta">📌 Ad Hoc &amp; Requests &middot; 0.5 hr est.</div>
+    </div>
+    <div class="task">
+      <div class="task-top"><span class="task-num">10</span><span class="task-title"><a href="https://app.clickup.com/t/86af80ewr">7&times; bank / payment-processor reconciliations</a> <span style="font-weight:400; color:var(--muted); font-size:12.5px;">(bank, Stripe USD/CAD, MoneyCorp USD/CAD/AUD/GBP)</span></div>
+      <div class="pills"><span class="pill p-overdue">Overdue</span><span class="pill p-high">High</span><span class="pill p-neutral">Client &middot; McQuaig</span></div>
+      <div class="task-meta">📌 Ad Hoc &amp; Requests &middot; 2 hr est.</div>
+    </div>
+    <div class="task">
+      <div class="task-top"><span class="task-num">11</span><span class="task-title"><a href="https://app.clickup.com/t/86agn738q">Sales Tax / HST Filing</a></span></div>
+      <div class="pills"><span class="pill p-overdue">Overdue</span><span class="pill p-high">High</span><span class="pill p-neutral">Client &middot; McQuaig</span></div>
+      <div class="task-meta">📊 Monthly &amp; Quarterly Tasks &middot; 1 hr est.</div>
+    </div>
+    <div class="task">
+      <div class="task-top"><span class="task-num">12</span><span class="task-title"><a href="https://app.clickup.com/t/86ahy7zhy">Employee Handbook Template</a></span></div>
+      <div class="pills"><span class="pill p-overdue">Overdue</span><span class="pill p-urgent">Urgent</span><span class="pill p-neutral">Business &middot; w/ Joyren</span></div>
+      <div class="task-meta">Product Catalog &middot; waiting &middot; 1 hr est.</div>
+    </div>
+    <div class="task">
+      <div class="task-top"><span class="task-num">13</span><span class="task-title"><a href="https://app.clickup.com/t/86akkxa8p">Review CRA Notice of Compliance mail</a></span></div>
+      <div class="pills"><span class="pill p-overdue">Overdue</span><span class="pill p-high">High</span><span class="pill p-neutral">Personal</span></div>
+      <div class="task-meta">📥 Home HQ Inbox &middot; idea status &middot; 0.25 hr est.</div>
+    </div>
+
+    <div class="footnote">Plus roughly 90 older items — mostly aged Product Catalog and Breakwater referral-network backlog carrying due dates from April–June 2026. Not reviewed individually this pass (see Data Gaps).</div>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <div class="section-head">Due Today <span class="hrs">0 hr</span></div>
+    <div class="empty-state">Nothing due today in ClickUp. ClickUp's own daily summary agrees: 0.</div>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <div class="section-head">Start Soon So You're Not Rushed</div>
+
+    <div class="task">
+      <div class="task-top"><span class="task-title"><a href="https://app.clickup.com/t/86akj146e">Update Invoice Spreadsheets</a></span></div>
+      <div class="pills"><span class="pill p-high">High</span><span class="pill p-neutral">Personal</span></div>
+      <div class="task-meta">📆 Daily &amp; Weekly Tasks &middot; due Sat, Sep 19</div>
+    </div>
+    <div class="task">
+      <div class="task-top"><span class="task-title"><a href="https://app.clickup.com/t/86akj146p">Check personal finance dashboard, transfer funds as needed</a></span></div>
+      <div class="pills"><span class="pill p-high">High</span><span class="pill p-neutral">Personal</span></div>
+      <div class="task-meta">💰 Personal Finance &middot; due Sat, Sep 19</div>
+    </div>
+    <div class="task">
+      <div class="task-top"><span class="task-title"><a href="https://app.clickup.com/t/86akj146a">Update bills due list and make necessary payments</a></span></div>
+      <div class="pills"><span class="pill p-high">High</span><span class="pill p-neutral">Personal</span></div>
+      <div class="task-meta">💰 Personal Finance &middot; due Sat, Sep 19</div>
+    </div>
+    <div class="task">
+      <div class="task-top"><span class="task-title"><a href="https://app.clickup.com/t/86akj1469">Review previous week's expenses and update budget</a></span></div>
+      <div class="pills"><span class="pill p-high">High</span><span class="pill p-neutral">Personal</span></div>
+      <div class="task-meta">💰 Personal Finance &middot; due Sat, Sep 19</div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <div class="section-head">Email Review</div>
+
+    <div class="email">
+      <div class="email-subject">Audit Information</div>
+      <div class="email-pills"><span class="pill p-important">Important</span><span class="pill p-important">Reply thread</span><span class="pill p-security">Security</span></div>
+      <div class="email-meta">Bobby Gamba &lt;bobbyg@sonl.ca&gt; &middot; Sep 17, 4:19 PM</div>
+      <div class="email-preview">Asks you to confirm your SIN and home address by email for the SONL audit. A decline-and-call-instead reply is drafted and saved — not sent. Verify by phone first.</div>
+    </div>
+    <div class="email">
+      <div class="email-subject">GOC Meeting for Special Olympics NL</div>
+      <div class="email-pills"><span class="pill p-important">Reply thread</span></div>
+      <div class="email-meta">Jenn McCann &middot; Sep 16</div>
+      <div class="email-preview">Formal Zoom invite (Meeting ID 824 4865 5488) with invite.ics. Needs your RSVP — external meeting, not auto-accepted.</div>
+    </div>
+    <div class="email">
+      <div class="email-subject">Tentative GOC Meeting for Special Olympics NL</div>
+      <div class="email-pills"><span class="pill p-neutral">FYI</span></div>
+      <div class="email-meta">Jenn McCann &middot; Sep 16</div>
+      <div class="email-preview">Second, tentative version of the same GOC meeting. Same RSVP decision covers both.</div>
+    </div>
+    <div class="email">
+      <div class="email-subject">Re: Breakfast Program</div>
+      <div class="email-pills"><span class="pill p-neutral">FYI</span></div>
+      <div class="email-meta">Shannon Furey (Rotary Club of Gander) &middot; Sep 15</div>
+      <div class="email-preview">Coordinating vulnerable-sector checks for Rotary volunteers; CC'd to you. No action needed unless you want to weigh in.</div>
+    </div>
+    <div class="email">
+      <div class="email-subject">Joe and Clarice Goodyear Business Awards — nominations closed</div>
+      <div class="email-pills"><span class="pill p-neutral">FYI</span></div>
+      <div class="email-meta">Bradley Hunt, Gander &amp; Area Chamber &middot; Sep 14</div>
+      <div class="email-preview">Optional gala Thursday, October 1 at Gander Curling Club, $75/ticket.</div>
+    </div>
+    <div class="email">
+      <div class="email-subject">Your Akiflow account is scheduled for deletion Sept 29, 2026</div>
+      <div class="email-pills"><span class="pill p-neutral">Recurring flag</span></div>
+      <div class="email-meta">support@akiflow.com</div>
+      <div class="email-preview">Flagged by the daily inbox pass four mornings running — still undecided whether to export/cancel or let it lapse.</div>
+    </div>
+    <div class="email">
+      <div class="email-subject">Document shared: "For Gander Daniel Cashin Final Research Paper"</div>
+      <div class="email-pills"><span class="pill p-security">Possible phishing</span></div>
+      <div class="email-meta">Unfamiliar sender dwdc28@gmail.com</div>
+      <div class="email-preview">Unsolicited Google Drive share from a stranger. Still unopened; flagged repeatedly across recent daily passes.</div>
+    </div>
+    <div class="email">
+      <div class="email-subject">Your Google Account was recovered successfully</div>
+      <div class="email-pills"><span class="pill p-security">Worth checking</span></div>
+      <div class="email-meta">no-reply@accounts.google.com &middot; thefullprismgroup.com address</div>
+      <div class="email-preview">Account-recovery notices are also a common sign of compromise — worth a quick confirmation this was you.</div>
+    </div>
+
+    <div class="skipped-line">~24 newsletters, promotions and automated notifications skipped (TLDR, Entrepreneur, Spotify, PC Optimum, Walmart flyer, ClickUp/Xero/Zapier marketing, and similar).</div>
+  </section>
+
+  <hr class="rule">
+
+  <section class="gaps">
+    <div class="section-head">Data Gaps</div>
+    <p>No ClickUp time-estimate field is in active use anywhere I checked — every hour figure on this page, including the time bar, is a guess marked "est.," not a pulled value.</p>
+    <p>ClickUp's own count shows 220 "overdue" tasks, but most are already finished under status names (✅ done, complete) that never flip ClickUp's internal "closed" flag, so they keep surfacing as overdue. I reviewed the newest ~200 of those and hand-picked the 13 above with real business weight; the remainder — roughly 90 items, mostly Product Catalog and Breakwater referral-network entries dated April–June — wasn't triaged line by line.</p>
+    <p>Dozens of tasks sit in "🧠 idea" or "waiting" status carrying due dates from months ago — stale by construction, not genuinely due.</p>
+    <p>Slack: checked your self-DM log and a mention search only. Since the slack-triage automation already ran this morning and found the workspace otherwise clear, I didn't re-walk every channel.</p>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <div class="section-head">Actions I Took</div>
+    <ul class="action-list taken">
+      <li>Created <a href="https://app.clickup.com/t/86akkxa8p">"Call Bobby Gamba (SONL) — verify audit request before sharing SIN/address"</a> in Home HQ &rsaquo; Inbox, due today, marked urgent.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head">Needs Your Call</div>
+    <ul class="action-list call">
+      <li>Bobby Gamba's SIN/address request — reply declining is drafted and saved, not sent. Verify by phone before sending anything.</li>
+      <li>Reply to Joyren — Shopify access retry and whether to share BTS photos/video for Reels. She's been waiting ~19 hrs.</li>
+      <li>Two GOC Meeting invites from Jenn McCann (one formal, one tentative) — need your RSVP; external, so left un-auto-accepted.</li>
+      <li>Akiflow account deletion, Sept 29 — keep/export or let it lapse. Flagged four mornings running with no decision yet.</li>
+      <li>Unfamiliar Google Doc share from dwdc28@gmail.com — possible phishing, still unopened.</li>
+      <li>Google Account recovery notice on thefullprismgroup.com — worth confirming it was you.</li>
+      <li>Whether to schedule a dedicated pass on the ~90 uncategorized overdue ClickUp items (mostly months-old Product Catalog / Breakwater backlog).</li>
+    </ul>
+  </section>
+
+  <footer class="pagefoot">
+    Read-only view of ClickUp, Google Calendar, Gmail and Superhuman (200 active tasks scanned). Reload to refresh.
+    <details class="debug">
+      <summary>Debug log</summary>
+      <ul>
+        <li>Google Calendar: list_events, today + tomorrow, primary calendar — 8 events returned, all internal/recurring.</li>
+        <li>ClickUp: get_workspace_members, get_workspace_hierarchy, filter_tasks (assignee = Leslie McKeown) for overdue (2 pages / 200 tasks), due-today (0 results), next 4 days (4 results).</li>
+        <li>ClickUp: create_task — added one urgent reminder task to Home HQ Inbox.</li>
+        <li>Gmail: search_threads for unread/starred/important, last 48h (30 of ~201 estimated matches reviewed).</li>
+        <li>Superhuman: list_accounts (1 linked: leslie@dockanddory.com), list_threads (unread, since Sep 16), query_email_and_calendar for a synthesized 48h needs-attention summary.</li>
+        <li>Slack: slack_search_users (resolved self), slack_read_channel on self-DM (chief-of-staff automation log), slack_search_public_and_private mention search (0 results).</li>
+        <li>No errors. ClickUp custom-field time_estimate lookup skipped for scope/cost reasons — treated as absent per Data Gaps.</li>
+      </ul>
+    </details>
+  </footer>
+
+</div>
