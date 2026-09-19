@@ -1,0 +1,684 @@
+<title>Morning brief — Saturday</title>
+<style>
+  :root {
+    --bg: #F1EBDF;
+    --panel: #F5EFE4;
+    --ink: #1B1613;
+    --muted: #7B7368;
+    --rule: #D9D0BF;
+    --accent: #B54A1C;
+    --accent-soft: #E7B79A;
+
+    --cat-client: #2E5A8A;
+    --cat-business: #9A6C2F;
+    --cat-volunteer: #4A8A55;
+    --cat-personal: #7B4A8A;
+
+    --pill-overdue-bg: #F8D9CE;
+    --pill-overdue-fg: #A63A18;
+    --pill-urgent-bg: #F4C7C0;
+    --pill-urgent-fg: #9A2A1C;
+    --pill-high-bg: #EFD2A6;
+    --pill-high-fg: #7A4A0B;
+    --pill-important-bg: #F8CFC5;
+    --pill-important-fg: #A03323;
+    --pill-neutral-bg: #E5DECC;
+    --pill-neutral-fg: #4A423A;
+
+    --serif: "Playfair Display", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --sans: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  :root:not([data-theme="light"]) {
+    /* editorial print page — intentionally light in both themes */
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0;
+    padding-inline: 24px;
+  }
+
+  @media (min-width: 640px) {
+    body { padding-inline: 48px; }
+  }
+
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding-block: 40px 64px;
+  }
+
+  .meta {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+    margin-bottom: 18px;
+  }
+
+  h1.headline {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(26px, 4.4vw, 38px);
+    line-height: 1.25;
+    margin: 0 0 26px;
+    text-wrap: balance;
+  }
+  h1.headline strong { color: var(--accent); font-weight: 700; }
+
+  .timebar-wrap { margin-bottom: 14px; }
+  .timebar {
+    display: flex;
+    width: 100%;
+    height: 14px;
+    border-radius: 7px;
+    overflow: hidden;
+    background: var(--rule);
+    position: relative;
+  }
+  .timebar .seg { height: 100%; }
+  .timebar .focus-tick {
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    width: 2px;
+    background: var(--ink);
+    opacity: 0.55;
+  }
+  .timebar .focus-tick::after {
+    content: attr(data-label);
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+    margin-top: 14px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .legend .dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+
+  .callout {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 13.5px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding-block: 14px;
+    margin: 22px 0 34px;
+  }
+
+  h2.section {
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 16px;
+    font-weight: 600;
+  }
+
+  section { margin-bottom: 40px; }
+
+  .day-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 480px) {
+    .day-cols { grid-template-columns: 1fr; }
+  }
+  .day-col h3 {
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin: 0 0 10px;
+    font-weight: 700;
+  }
+  .day-row {
+    display: flex;
+    gap: 10px;
+    padding-block: 7px;
+    border-bottom: 1px solid var(--rule);
+    font-size: 13.5px;
+  }
+  .day-row:last-child { border-bottom: none; }
+  .day-row.done { color: var(--muted); }
+  .day-row .time {
+    flex: 0 0 auto;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    font-size: 12.5px;
+    min-width: 92px;
+  }
+  .allday {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .item {
+    display: flex;
+    gap: 14px;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .item:last-child { border-bottom: none; }
+  .item .num {
+    flex: 0 0 auto;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    padding-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .item .body { flex: 1 1 auto; min-width: 0; }
+  .item .title {
+    font-weight: 600;
+    font-size: 14.5px;
+    margin-bottom: 6px;
+  }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+  .pill {
+    font-size: 10.5px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .pill.overdue { background: var(--pill-overdue-bg); color: var(--pill-overdue-fg); }
+  .pill.urgent { background: var(--pill-urgent-bg); color: var(--pill-urgent-fg); }
+  .pill.high { background: var(--pill-high-bg); color: var(--pill-high-fg); }
+  .pill.important { background: var(--pill-important-bg); color: var(--pill-important-fg); }
+  .pill.neutral { background: var(--pill-neutral-bg); color: var(--pill-neutral-fg); }
+  .pill.business { background: #EAD9B8; color: var(--cat-business); }
+  .pill.personal { background: #E1D3E7; color: var(--cat-personal); }
+  .pill.volunteer { background: #D4E7D6; color: var(--cat-volunteer); }
+  .pill.client { background: #CEDCEC; color: var(--cat-client); }
+
+  .meta-line {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .why {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 12.5px;
+    margin-top: 6px;
+  }
+
+  .section-head-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 16px;
+  }
+  .section-head-row .hours {
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .subheader {
+    font-size: 12px;
+    color: var(--muted);
+    margin: -6px 0 16px;
+  }
+
+  .footnote {
+    font-size: 12.5px;
+    color: var(--muted);
+    padding: 12px 18px;
+    font-style: italic;
+  }
+
+  .email-item { padding: 15px 18px; }
+  .email-item .subject { font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  .email-item .sender { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .email-item .preview {
+    font-size: 13px;
+    color: var(--muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .datagaps p, .callcard p { margin: 0 0 12px; color: var(--muted); font-size: 13.5px; }
+  .datagaps p:last-child, .callcard p:last-child { margin-bottom: 0; }
+
+  .callcard {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 18px 20px;
+  }
+  .callcard ul { margin: 0; padding-left: 18px; }
+  .callcard li { margin-bottom: 8px; font-size: 13.5px; color: var(--ink); }
+  .callcard li:last-child { margin-bottom: 0; }
+  .callcard li .sub { display: block; color: var(--muted); font-size: 12.5px; font-style: italic; margin-top: 2px; }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+  }
+  details { margin-top: 14px; text-align: left; }
+  details summary { cursor: pointer; text-align: center; color: var(--muted); }
+  details pre {
+    white-space: pre-wrap;
+    font-size: 11.5px;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 12px 14px;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+
+  a { color: var(--accent); }
+</style>
+
+<div class="page">
+  <div class="meta">Saturday, September 19, 2026 · refreshed 8:40 AM NDT</div>
+
+  <h1 class="headline">
+    One inbox item outranks everything on the board today: a drafted, unsent reply
+    declining to hand your <strong>SIN</strong> to an SONL contact. Behind it sits
+    <strong>~16.5 hours</strong> of overdue work, with Payroll <strong>18 days</strong> late
+    and a Namecheap login from Philadelphia still unresolved after <strong>16 days</strong>.
+  </h1>
+
+  <div class="timebar-wrap">
+    <div class="timebar">
+      <div class="seg" style="width:62%; background:var(--cat-business);"></div>
+      <div class="seg" style="width:15%; background:var(--cat-personal);"></div>
+      <div class="seg" style="width:14%; background:var(--cat-client);"></div>
+      <div class="seg" style="width:9%; background:var(--cat-volunteer);"></div>
+      <div class="focus-tick" style="left:100%;" data-label="8 hr open"></div>
+    </div>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--cat-business);"></span>Business — 13 hr</span>
+      <span><span class="dot" style="background:var(--cat-personal);"></span>Personal — 3 hr</span>
+      <span><span class="dot" style="background:var(--cat-client);"></span>Client — 3 hr</span>
+      <span><span class="dot" style="background:var(--cat-volunteer);"></span>Volunteer — 1 hr</span>
+    </div>
+  </div>
+
+  <p class="callout">
+    No meetings on the books today — just the two daily rituals. Almost none of these
+    ClickUp items carry a time estimate, so every hour figure above and below is my guess,
+    marked (est.). ~90 older Product Catalog / Breakwater items with placeholder due dates
+    were left out of the counts below entirely — they're backlog, not commitments.
+  </p>
+
+  <section>
+    <h2 class="section">Your Day</h2>
+    <div class="day-cols">
+      <div class="day-col">
+        <h3>Today — Sat Sep 19</h3>
+        <div class="day-row done"><span class="time">7:00 – 7:30 AM</span><span>Daily Morning Ritual</span></div>
+        <div class="day-row"><span class="time">9:30 – 10:00 PM</span><span>Evening Wind Down Ritual</span></div>
+      </div>
+      <div class="day-col">
+        <h3>Tomorrow — Sun Sep 20</h3>
+        <div class="day-row"><span class="time">7:00 – 7:30 AM</span><span>Daily Morning Ritual</span></div>
+        <div class="day-row"><span class="time">9:00 – 10:00 AM</span><span>Sunday Planning Ritual</span></div>
+        <div class="day-row"><span class="time">9:30 – 10:00 PM</span><span>Evening Wind Down Ritual</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section">Top Three Today</h2>
+    <div class="card">
+      <div class="item">
+        <span class="num">01</span>
+        <div class="body">
+          <div class="title">Call Bobby Gamba (SONL) before replying</div>
+          <div class="pills">
+            <span class="pill urgent">Urgent</span>
+            <span class="pill volunteer">Volunteer</span>
+            <span class="pill overdue">Due today</span>
+          </div>
+          <div class="meta-line">📥 Inbox · 0.5 hr est.</div>
+          <div class="why">Your decline-to-email-SIN reply has been drafted and saved since Thursday — it's still unsent. Verify the request is really from him by phone before anyone gets your SIN or address.</div>
+        </div>
+      </div>
+      <div class="item">
+        <span class="num">02</span>
+        <div class="body">
+          <div class="title">Verify Namecheap sign-in from Philadelphia</div>
+          <div class="pills">
+            <span class="pill overdue">Overdue</span>
+            <span class="pill urgent">Urgent</span>
+            <span class="pill business">Business</span>
+          </div>
+          <div class="meta-line">📥 Inbox · 0.5 hr est.</div>
+          <div class="why">16 days overdue, and it lines up with two separate "Google Account recovered" notices on thefullprismgroup.com — worth ruling out ongoing unauthorized access, not just closing the task.</div>
+        </div>
+      </div>
+      <div class="item">
+        <span class="num">03</span>
+        <div class="body">
+          <div class="title">Process Payroll</div>
+          <div class="pills">
+            <span class="pill overdue">Overdue</span>
+            <span class="pill high">High</span>
+            <span class="pill business">Business</span>
+          </div>
+          <div class="meta-line">📊 Monthly &amp; Quarterly Tasks · 1 hr est.</div>
+          <div class="why">The oldest item on the whole board — 18 days late. Worth a quick check on whether anyone's still waiting to get paid before it slides further.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head-row">
+      <h2 class="section" style="margin-bottom:0;">Overdue</h2>
+      <span class="hours">~16.5 hr est. total</span>
+    </div>
+    <div class="card">
+      <div class="item">
+        <span class="num">01</span>
+        <div class="body">
+          <div class="title">Process Payroll</div>
+          <div class="pills"><span class="pill overdue">Overdue · 18d</span><span class="pill high">High</span><span class="pill business">Business</span></div>
+          <div class="meta-line">📊 Monthly &amp; Quarterly Tasks · due Sep 1 · 1 hr est.</div>
+        </div>
+      </div>
+      <div class="item">
+        <span class="num">02</span>
+        <div class="body">
+          <div class="title">Daily invoices + AR reminders + Vendor Bill Payments <span style="color:var(--muted); font-weight:400;">(3 tasks)</span></div>
+          <div class="pills"><span class="pill overdue">Overdue · 17d</span><span class="pill high">High</span><span class="pill business">Business</span></div>
+          <div class="meta-line">📆 Daily &amp; Weekly Tasks · due Sep 2 · 1.5 hr est.</div>
+        </div>
+      </div>
+      <div class="item">
+        <span class="num">03</span>
+        <div class="body">
+          <div class="title">Follow up with Jon (easier.digital)</div>
+          <div class="pills"><span class="pill overdue">Overdue · 17d</span><span class="pill high">High</span><span class="pill client">Client</span></div>
+          <div class="meta-line">📥 Inbox · due Sep 2 · 0.5 hr est.</div>
+          <div class="why">Engaged prospect, reply has been sitting 12+ days as of when this was logged — now longer.</div>
+        </div>
+      </div>
+      <div class="item">
+        <span class="num">04</span>
+        <div class="body">
+          <div class="title">Verify Namecheap sign-in from Philadelphia</div>
+          <div class="pills"><span class="pill overdue">Overdue · 16d</span><span class="pill urgent">Urgent</span><span class="pill business">Business</span></div>
+          <div class="meta-line">📥 Inbox · due Sep 3 · 0.5 hr est.</div>
+        </div>
+      </div>
+      <div class="item">
+        <span class="num">05</span>
+        <div class="body">
+          <div class="title">Weekly Reconciliation &amp; Cashflow Update + Monthly Reports &amp; Commissions</div>
+          <div class="pills"><span class="pill overdue">Overdue · 16d</span><span class="pill high">High</span><span class="pill business">Business</span></div>
+          <div class="meta-line">📆 Daily &amp; Weekly / 📊 Monthly Tasks · due Sep 3 · 1.5 hr est.</div>
+        </div>
+      </div>
+      <div class="item">
+        <span class="num">06</span>
+        <div class="body">
+          <div class="title">Weekly Review — Aug 31–Sep 4 + 3 product-launch tasks</div>
+          <div class="pills"><span class="pill overdue">Overdue · 15d</span><span class="pill high">High</span><span class="pill business">Business</span></div>
+          <div class="meta-line">🔥 Today / 🛒 Shopify Listings · due Sep 4 · 2 hr est.</div>
+        </div>
+      </div>
+      <div class="item">
+        <span class="num">07</span>
+        <div class="body">
+          <div class="title">Google Workspace admin console — account deletion warning</div>
+          <div class="pills"><span class="pill overdue">Overdue · 12d</span><span class="pill urgent">Urgent</span><span class="pill business">Business</span></div>
+          <div class="meta-line">📥 Inbox · due Sep 7 · 0.5 hr est.</div>
+          <div class="why">Full Prism Group workspace — worth confirming what's actually at risk before it lapses.</div>
+        </div>
+      </div>
+      <div class="item">
+        <span class="num">08</span>
+        <div class="body">
+          <div class="title">Reply to Kyle Tuck (Medicuro) + reply to Gina (Sign Factory)</div>
+          <div class="pills"><span class="pill overdue">Overdue · 12d</span><span class="pill high">High</span><span class="pill client">Client</span></div>
+          <div class="meta-line">📥 Inbox · due Sep 7 · 1 hr est.</div>
+        </div>
+      </div>
+      <div class="item">
+        <span class="num">09</span>
+        <div class="body">
+          <div class="title">Update Invoice Spreadsheets + Personal Finance check-ins <span style="color:var(--muted); font-weight:400;">(4 tasks)</span></div>
+          <div class="pills"><span class="pill overdue">Overdue · 12d</span><span class="pill high">High</span><span class="pill personal">Personal</span></div>
+          <div class="meta-line">📆 Daily &amp; Weekly / 💰 Personal Finance · due Sep 7 · 2 hr est.</div>
+        </div>
+      </div>
+      <div class="item">
+        <span class="num">10</span>
+        <div class="body">
+          <div class="title">Weekly Reconciliation + Monthly Bank Reconciliation</div>
+          <div class="pills"><span class="pill overdue">Overdue · 9d</span><span class="pill high">High</span><span class="pill business">Business</span></div>
+          <div class="meta-line">📆 Daily &amp; Weekly / 📊 Monthly Tasks · due Sep 10 · 1.5 hr est.</div>
+        </div>
+      </div>
+      <div class="item">
+        <span class="num">11</span>
+        <div class="body">
+          <div class="title">Weekly Review — Sep 7–11</div>
+          <div class="pills"><span class="pill overdue">Overdue · 8d</span><span class="pill high">High</span><span class="pill business">Business</span></div>
+          <div class="meta-line">🔥 Today · due Sep 11 · 1 hr est.</div>
+        </div>
+      </div>
+      <div class="item">
+        <span class="num">12</span>
+        <div class="body">
+          <div class="title">Update Invoice Spreadsheets + Personal Finance check-ins <span style="color:var(--muted); font-weight:400;">(4 tasks, round 2)</span></div>
+          <div class="pills"><span class="pill overdue">Overdue · 5d</span><span class="pill high">High</span><span class="pill personal">Personal</span></div>
+          <div class="meta-line">📆 Daily &amp; Weekly / 💰 Personal Finance · due Sep 14 · 2 hr est.</div>
+        </div>
+      </div>
+      <div class="item">
+        <span class="num">13</span>
+        <div class="body">
+          <div class="title">Review CRA Notice of Compliance mail + Weekly Reconciliation</div>
+          <div class="pills"><span class="pill overdue">Overdue · 2d</span><span class="pill high">High</span><span class="pill business">Business</span></div>
+          <div class="meta-line">📥 Inbox / 📆 Daily &amp; Weekly Tasks · due Sep 17 · 1.5 hr est.</div>
+        </div>
+      </div>
+    </div>
+    <div class="footnote">Plus "Weekly Review — Sep 14–18," the Sep 15 payroll cycle, a stale Breakwater placeholder site, and ~90 older Product Catalog / Home HQ items carrying batch-imported due dates from April–July — those read as backlog, not real daily commitments, so they're excluded from the count above.</div>
+  </section>
+
+  <section>
+    <div class="section-head-row">
+      <h2 class="section" style="margin-bottom:0;">Due Today</h2>
+      <span class="hours">0.5 hr est. total</span>
+    </div>
+    <div class="subheader"><span class="dot" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cat-volunteer);margin-right:5px;"></span>Volunteer — 0.5 hr</div>
+    <div class="card">
+      <div class="item">
+        <span class="num">01</span>
+        <div class="body">
+          <div class="title">Call Bobby Gamba (SONL) — verify audit request before sharing SIN/address</div>
+          <div class="pills"><span class="pill urgent">Urgent</span><span class="pill volunteer">Volunteer</span></div>
+          <div class="meta-line">📥 Inbox · 0.5 hr est. · bumped from Sep 18</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section">Start Soon So You're Not Rushed</h2>
+    <div class="card">
+      <div class="item">
+        <span class="num">01</span>
+        <div class="body">
+          <div class="title">Update Invoice Spreadsheets</div>
+          <div class="pills"><span class="pill high">High</span><span class="pill business">Business</span></div>
+          <div class="meta-line">📆 Daily &amp; Weekly Tasks · due Sep 23 · 0.5 hr est.</div>
+        </div>
+      </div>
+      <div class="item">
+        <span class="num">02</span>
+        <div class="body">
+          <div class="title">Personal finance check-ins <span style="color:var(--muted); font-weight:400;">(transfer funds, bills due, expense review)</span></div>
+          <div class="pills"><span class="pill high">High</span><span class="pill personal">Personal</span></div>
+          <div class="meta-line">💰 Personal Finance · due Sep 23 · 1.5 hr est.</div>
+        </div>
+      </div>
+      <div class="item">
+        <span class="num">03</span>
+        <div class="body">
+          <div class="title">Akiflow — export or cancel before permanent deletion</div>
+          <div class="pills"><span class="pill important">Important</span><span class="pill business">Business</span></div>
+          <div class="meta-line">📥 Inbox · due Sep 29 · 0.5 hr est.</div>
+          <div class="why">Nudged for 5 mornings running with no decision. Due date corrected today from Sep 15 to match Akiflow's actual deletion notice.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section">Email Review</h2>
+    <div class="card">
+      <div class="email-item">
+        <div class="subject">Audit Information</div>
+        <div class="pills"><span class="pill important">Important</span><span class="pill neutral">Reply thread</span></div>
+        <div class="sender">Bobby Gamba · bobbyg@sonl.ca · Sep 17</div>
+        <div class="preview">Asks Leslie to confirm her SIN and home address by email for the SONL audit. Decline-and-call-instead reply is drafted, not sent.</div>
+      </div>
+      <div class="email-item">
+        <div class="subject">Fw: We need more information from you</div>
+        <div class="pills"><span class="pill important">Important</span><span class="pill neutral">Reply thread</span></div>
+        <div class="sender">Candace Osmond · Sep 14</div>
+        <div class="preview">Forwarding Gumroad/Stripe's request for enhanced identity verification — only Leslie can complete it, and payouts are blocked until then.</div>
+      </div>
+      <div class="email-item">
+        <div class="subject">[14 spots taken] Got a book, workbook, journal, or guidebook?</div>
+        <div class="pills"><span class="pill important">Important</span></div>
+        <div class="sender">Amanda Rose · Sep 18</div>
+        <div class="preview">Book Bundle contributor application deadline is Sep 21 — needs a book, landing page/promo, and delivery system to participate.</div>
+      </div>
+      <div class="email-item">
+        <div class="subject">Leslie, I have a quick question for you</div>
+        <div class="pills"><span class="pill neutral">Reply thread</span></div>
+        <div class="sender">Amanda Rose · Sep 17</div>
+        <div class="preview">Asking whether Leslie wants to join every Infinite bundle going forward, with FB group posts and a monthly blog feature.</div>
+      </div>
+      <div class="email-item">
+        <div class="subject">Your Google Account was recovered successfully</div>
+        <div class="pills"><span class="pill important">Important</span></div>
+        <div class="sender">Google · leslie@thefullprismgroup.com · Sep 17</div>
+        <div class="preview">Second such notice in a month — worth confirming this recovery was actually Leslie, especially alongside the Namecheap alert.</div>
+      </div>
+      <div class="email-item">
+        <div class="subject">Your Akiflow account is scheduled for deletion</div>
+        <div class="pills"><span class="pill important">Important</span></div>
+        <div class="sender">Akiflow · Sep 15</div>
+        <div class="preview">Permanent deletion on Sept 29, 2026 if the account isn't logged into before then.</div>
+      </div>
+      <div class="email-item">
+        <div class="subject">Your confirmation code — sign-in from unauthorized device detected</div>
+        <div class="pills"><span class="pill important">Important</span></div>
+        <div class="sender">Namecheap · Aug 19</div>
+        <div class="preview">The original alert behind the still-open "Verify Namecheap sign-in from Philadelphia" task.</div>
+      </div>
+      <div class="email-item">
+        <div class="subject">Money received from Catherine Yvonne Bryant</div>
+        <div class="sender">Wise · Sep 18</div>
+        <div class="preview">$108 CAD deposited to the Driftwood Creations NL account. No action needed.</div>
+      </div>
+    </div>
+    <div class="footnote">~24 newsletters/notifications skipped (Entrepreneur, TLDR/Rundown AI, PC Optimum, Crave, Walmart, ClickUp product digest, and similar).</div>
+  </section>
+
+  <section class="datagaps">
+    <h2 class="section">Data Gaps</h2>
+    <p>None of the ClickUp tasks above carry a time estimate — every hour figure in this brief is a guess (est.), not a logged number. ~90 older items in Product Catalog, the Breakwater pre-launch list, and closed-out Home HQ rituals sit with batch-imported due dates from April–July; they were left out of the Overdue count entirely since they read as backlog, not real commitments — worth a dedicated triage pass rather than counting them here.</p>
+    <p>Several genuinely time-sensitive items — Namecheap, Google Workspace deletion, the CRA notice, Akiflow — have been sitting in "🧠 idea" status in 📥 Inbox well past their due dates, meaning they were captured but never actually triaged into a working list. "Confirm Moose's vet appointment" and "Confirm dinner reservation — Bistro on Roe (tonight)," both due Sep 11, look stale and likely moot — probably safe to close out.</p>
+  </section>
+
+  <section>
+    <h2 class="section">Actions I Took</h2>
+    <div class="callcard">
+      <ul>
+        <li>Moved "Call Bobby Gamba (SONL) — verify audit request before sharing SIN/address" from Sep 18 → Sep 19 (today) — still open, still urgent.</li>
+        <li>Corrected "Cancel or export Akiflow account" due date from Sep 15 → Sep 29 to match Akiflow's actual deletion notice.</li>
+        <li>Created "Complete Stripe/Gumroad identity verification" (high, due Sep 20) — Candace's payouts are blocked on this.</li>
+        <li>Created "Decide: Amanda Rose Book Bundle contributor application" (due Sep 20, ahead of the Sep 21 deadline).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section">Needs Your Call</h2>
+    <div class="callcard">
+      <ul>
+        <li>Bobby Gamba's SIN/address request — decline reply is drafted and saved in Gmail, not sent.
+          <span class="sub">Verify by phone first, using a known number — not one from the email — before sending anything or sharing your SIN.</span>
+        </li>
+        <li>Namecheap sign-in from Philadelphia + two "Google Account recovered" notices on thefullprismgroup.com, 16+ days unresolved.
+          <span class="sub">Worth confirming these were you, or locking the accounts down if not.</span>
+        </li>
+        <li>Akiflow — keep and re-engage, or let the Sept 29 deletion happen?
+          <span class="sub">Flagged multiple mornings running with no decision yet.</span>
+        </li>
+        <li>Candace's Stripe/Gumroad identity verification — only you can complete it.
+          <span class="sub">Her products are prepped; payouts are blocked until this is done.</span>
+        </li>
+        <li>Amanda Rose's Book Bundle — contributor deadline is Sep 21, two days out.
+          <span class="sub">Needs a yes/no.</span>
+        </li>
+        <li>~90 stale Product Catalog / Breakwater backlog items with placeholder due dates.
+          <span class="sub">Worth a dedicated cleanup session, or bulk-closing if abandoned.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    Read-only view of ClickUp, Google Calendar, Gmail and Superhuman (117 active tasks scanned).
+    <details>
+      <summary>Debug log</summary>
+      <pre>Calendar: list_events (today+tomorrow, primary calendar) — ok, 5 events (all recurring rituals).
+ClickUp: get_workspace_members, filter_tasks (assignee=Leslie McKeown, due ≤ today; due = today; status=in progress; due Sep 1–19; due Sep 20–23), search (Bobby Gamba, Weekly Review Sep 14) — ok.
+ClickUp writes: update_task ×2 (due-date corrections), create_task ×2 (Stripe verification, Book Bundle decision) — ok.
+Gmail: search_threads (unread/starred 48h, Bobby Gamba, Google/Namecheap security, Akiflow), list_drafts — ok. Superhuman/Gmail share one mailbox (leslie@dockanddory.com) per prior triage — no cross-account dedupe needed.
+Superhuman: list_accounts (1 linked), query_email_and_calendar (needs-reply scan, 48h) — ok.
+Slack: search_public_and_private (DMs since Sep 17, im/mpim) — ok, surfaced yesterday's briefs/triage for context; no new unanswered DMs beyond what's already reflected above.
+No auto-sent replies this run — every needs-reply item above was sensitive, external, or someone else's decision, so left as drafts/flags per guardrails.</pre>
+    </details>
+  </footer>
+</div>
