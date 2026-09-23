@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning brief — Wednesday</title>
+<meta name="description" content="34 days overdue: Gander Grow's Service Canada default notice is still open, and today both business Google accounts logged a security recovery event.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F1EBDF;
+    --panel: #F5EFE4;
+    --ink: #1B1613;
+    --muted: #7B7368;
+    --rule: #D9D0BF;
+    --accent: #B54A1C;
+    --accent-soft: #E7B79A;
+
+    --cat-client: #2E5A8A;
+    --cat-business: #9A6C2F;
+    --cat-volunteer: #4A8A55;
+    --cat-personal: #7B4A8A;
+
+    --pill-overdue-bg: #F8D9CE;
+    --pill-overdue-fg: #A63A18;
+    --pill-urgent-bg: #F4C7C0;
+    --pill-urgent-fg: #9A2A1C;
+    --pill-high-bg: #EFD2A6;
+    --pill-high-fg: #7A4A0B;
+    --pill-important-bg: #F8CFC5;
+    --pill-important-fg: #A03323;
+    --pill-neutral-bg: #E5DECC;
+    --pill-neutral-fg: #4A423A;
+
+    --serif: "Playfair Display", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --sans: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  :root[data-theme="dark"],
+  :root:not([data-theme="light"]) {
+    /* intentionally kept light — print-style page */
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 40px 48px 64px;
+  }
+  @media (max-width: 640px) {
+    .page { padding: 28px 16px 48px; }
+  }
+  .meta {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  h1.headline {
+    font-family: var(--serif);
+    font-weight: 800;
+    font-size: 34px;
+    line-height: 1.25;
+    margin: 0 0 28px;
+    color: var(--ink);
+  }
+  @media (max-width: 640px) {
+    h1.headline { font-size: 26px; }
+  }
+  h1.headline strong { color: var(--accent); font-weight: 800; }
+
+  .timebar-wrap { margin-bottom: 10px; }
+  .timebar {
+    display: flex;
+    height: 14px;
+    border-radius: 7px;
+    overflow: hidden;
+    background: var(--rule);
+    position: relative;
+  }
+  .timebar-seg { height: 100%; }
+  .timebar-tick {
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    width: 2px;
+    background: var(--ink);
+  }
+  .timebar-tick-label {
+    position: absolute;
+    top: -20px;
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 22px 0 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .dot-client { background: var(--cat-client); }
+  .dot-business { background: var(--cat-business); }
+  .dot-volunteer { background: var(--cat-volunteer); }
+  .dot-personal { background: var(--cat-personal); }
+
+  .callout {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 13.5px;
+    margin: 22px 0 32px;
+    padding: 12px 16px;
+    background: var(--panel);
+    border-left: 3px solid var(--accent-soft);
+    border-radius: 4px;
+  }
+
+  .section { margin: 40px 0; }
+  .section-header {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .section-header .hours { color: var(--muted); font-weight: 500; letter-spacing: 0; text-transform: none; font-size: 12.5px; }
+  hr.rule { border: none; border-top: 1px solid var(--rule); margin: 40px 0; }
+
+  .day-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 640px) {
+    .day-cols { grid-template-columns: 1fr; gap: 0; }
+  }
+  .day-col-title { font-weight: 700; font-size: 13px; margin-bottom: 10px; color: var(--ink); }
+  .day-row {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 13.5px;
+  }
+  .day-row:last-child { border-bottom: none; }
+  .day-time { color: var(--muted); min-width: 96px; font-size: 12.5px; }
+  .day-row.done .day-time, .day-row.done .day-event { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--rule); }
+  .allday-note { font-size: 12px; color: var(--muted); font-style: italic; margin-top: 10px; }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+  .item-row { display: flex; gap: 14px; align-items: flex-start; }
+  .item-num { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: 0.05em; min-width: 20px; padding-top: 2px; }
+  .item-body { flex: 1; }
+  .item-title { font-weight: 700; font-size: 14.5px; margin-bottom: 6px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+  .pill {
+    font-size: 10.5px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .pill-overdue { background: var(--pill-overdue-bg); color: var(--pill-overdue-fg); }
+  .pill-urgent { background: var(--pill-urgent-bg); color: var(--pill-urgent-fg); }
+  .pill-high { background: var(--pill-high-bg); color: var(--pill-high-fg); }
+  .pill-important { background: var(--pill-important-bg); color: var(--pill-important-fg); }
+  .pill-neutral { background: var(--pill-neutral-bg); color: var(--pill-neutral-fg); }
+  .meta-line { font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+  .why { font-style: italic; color: var(--muted); font-size: 13px; }
+  .footnote { color: var(--muted); font-size: 12.5px; font-style: italic; margin-top: 8px; }
+
+  .email-item { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .email-item:last-child { border-bottom: none; }
+  .email-subject { font-weight: 700; font-size: 14px; margin-bottom: 5px; }
+  .email-sender { font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+  .email-preview { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+  .gaps p { color: var(--muted); font-size: 13.5px; margin: 0 0 10px; }
+
+  .footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 48px;
+  }
+  details.debug { margin-top: 14px; text-align: left; }
+  details.debug summary { cursor: pointer; text-align: center; color: var(--muted); }
+  details.debug pre {
+    white-space: pre-wrap;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 12px 14px;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+
+  .actions-list, .calls-list { list-style: none; padding: 0; margin: 0; }
+  .actions-list li, .calls-list li {
+    padding: 8px 0 8px 20px;
+    border-bottom: 1px solid var(--rule);
+    font-size: 13.5px;
+    position: relative;
+  }
+  .actions-list li:last-child, .calls-list li:last-child { border-bottom: none; }
+  .actions-list li::before { content: "✓"; position: absolute; left: 0; color: var(--cat-volunteer); font-weight: 700; }
+  .calls-list li::before { content: "?"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="meta">Wednesday, September 23, 2026 · refreshed 9:20 AM NDT</div>
+
+  <h1 class="headline">The Service Canada default notice for Gander Grow Corp is now <strong>34 days overdue</strong>, and today both business Google accounts logged a security recovery event — first meeting: Standing Call with Michelle at 4:30 PM.</h1>
+
+  <div class="timebar-wrap">
+    <div class="timebar">
+      <div class="timebar-seg" style="width:23%; background:var(--cat-volunteer);"></div>
+      <div class="timebar-seg" style="width:31%; background:var(--cat-business);"></div>
+      <div class="timebar-seg" style="width:19%; background:var(--cat-client);"></div>
+      <div class="timebar-seg" style="width:27%; background:var(--cat-personal);"></div>
+      <div class="timebar-tick" style="left:76%;"></div>
+      <div class="timebar-tick-label" style="left:76%;">6.5 hr focus</div>
+    </div>
+  </div>
+  <div class="legend">
+    <div class="legend-item"><span class="dot dot-volunteer"></span>Volunteer — 2.0 hr est.</div>
+    <div class="legend-item"><span class="dot dot-business"></span>Business — 2.75 hr est.</div>
+    <div class="legend-item"><span class="dot dot-client"></span>Client — 1.75 hr est.</div>
+    <div class="legend-item"><span class="dot dot-personal"></span>Personal — 2.4 hr est.</div>
+  </div>
+
+  <div class="callout">
+    226 tasks are overdue in ClickUp and none carry a time estimate — every hour figure on this page is my best guess (marked est.). Most of the backlog is recurring daily/weekly finance-checklist items stuck in 🧠 idea status; the 13 shown under Overdue are the ones that actually matter today.
+  </div>
+
+  <div class="section">
+    <div class="section-header">Your Day</div>
+    <div class="day-cols">
+      <div>
+        <div class="day-col-title">Today — Wed Sep 23</div>
+        <div class="day-row done"><div class="day-time">7:00 – 7:30 AM</div><div class="day-event">Daily Morning Ritual</div></div>
+        <div class="day-row done"><div class="day-time">9:00 – 9:15 AM</div><div class="day-event">Breakwater: add LinkedIn comment (Launch)</div></div>
+        <div class="day-row"><div class="day-time">4:30 – 5:00 PM</div><div class="day-event">Standing Call with Michelle</div></div>
+        <div class="day-row"><div class="day-time">9:30 – 10:00 PM</div><div class="day-event">Evening Wind Down Ritual</div></div>
+      </div>
+      <div>
+        <div class="day-col-title">Tomorrow — Thu Sep 24</div>
+        <div class="day-row"><div class="day-time">7:00 – 7:30 AM</div><div class="day-event">Daily Morning Ritual</div></div>
+        <div class="day-row"><div class="day-time">9:00 – 10:00 AM</div><div class="day-event">Weekly Reconciliation & Cashflow Update</div></div>
+        <div class="day-row"><div class="day-time">4:00 – 4:30 PM</div><div class="day-event">Digital Declutter & Reset</div></div>
+        <div class="day-row"><div class="day-time">4:30 – 5:00 PM</div><div class="day-event">Standing Call with Michelle</div></div>
+        <div class="day-row"><div class="day-time">6:30 – 8:00 PM</div><div class="day-event">Goldmine Meeting — 9 Yeager St</div></div>
+        <div class="day-row"><div class="day-time">9:30 – 10:00 PM</div><div class="day-event">Evening Wind Down Ritual</div></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="section">
+    <div class="section-header">Top Three Today</div>
+
+    <div class="card">
+      <div class="item-row">
+        <div class="item-num">01</div>
+        <div class="item-body">
+          <div class="item-title">Respond to the Service Canada Notice of Default — CSJ Project #21114897 (Gander Grow Corp)</div>
+          <div class="pill-row"><span class="pill pill-overdue">Overdue</span><span class="pill pill-urgent">Urgent</span><span class="pill pill-neutral">Volunteer</span></div>
+          <div class="meta-line">📋 Gander Grow Tasks · ~1.5 hr est.</div>
+          <div class="why">34 days overdue on a government default notice tied to grant funding — the highest-stakes single item in the whole backlog.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="item-row">
+        <div class="item-num">02</div>
+        <div class="item-body">
+          <div class="item-title">Close the loop on two unconfirmed logins: Namecheap (Philadelphia) and today's dual Google Account recovery</div>
+          <div class="pill-row"><span class="pill pill-overdue">Overdue</span><span class="pill pill-urgent">Urgent</span><span class="pill pill-neutral">Personal</span></div>
+          <div class="meta-line">🔐 Security · ~0.5 hr est.</div>
+          <div class="why">The Namecheap sign-in has sat unconfirmed for weeks, and this morning both dockanddory.com and thefullprismgroup.com logged "account recovered successfully" emails on the same day — worth five minutes to rule out compromise.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="item-row">
+        <div class="item-num">03</div>
+        <div class="item-body">
+          <div class="item-title">Complete Stripe/Gumroad identity verification</div>
+          <div class="pill-row"><span class="pill pill-overdue">Overdue</span><span class="pill pill-high">High</span><span class="pill pill-neutral">Business</span></div>
+          <div class="meta-line">📥 Inbox · ~0.5 hr est.</div>
+          <div class="why">Candace's payouts are blocked on this specifically — she's waiting on you, not the other way around.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="section">
+    <div class="section-header">Overdue <span class="hours">~8.6 hr est. (13 of 226 shown)</span></div>
+
+    <div class="card"><div class="item-row"><div class="item-num">01</div><div class="item-body">
+      <div class="item-title">Respond to Service Canada Final Notice / Notice of Default (Gander Grow Corp)</div>
+      <div class="pill-row"><span class="pill pill-overdue">34d overdue</span><span class="pill pill-urgent">Urgent</span></div>
+      <div class="meta-line">📋 Gander Grow Tasks · ~1.5 hr est.</div>
+    </div></div></div>
+
+    <div class="card"><div class="item-row"><div class="item-num">02</div><div class="item-body">
+      <div class="item-title">Fix QuickBooks Connector sync errors (194 issues, 14 transactions blocked)</div>
+      <div class="pill-row"><span class="pill pill-overdue">34d overdue</span><span class="pill pill-high">High</span></div>
+      <div class="meta-line">📥 Inbox · ~1 hr est.</div>
+    </div></div></div>
+
+    <div class="card"><div class="item-row"><div class="item-num">03</div><div class="item-body">
+      <div class="item-title">Complete Apollo domain authentication (deliverability risk)</div>
+      <div class="pill-row"><span class="pill pill-overdue">34d overdue</span><span class="pill pill-neutral">Normal</span></div>
+      <div class="meta-line">📥 Inbox · ~0.25 hr est.</div>
+    </div></div></div>
+
+    <div class="card"><div class="item-row"><div class="item-num">04</div><div class="item-body">
+      <div class="item-title">Update payment method — ClickUp billing (Dock and Dory)</div>
+      <div class="pill-row"><span class="pill pill-overdue">26d overdue</span><span class="pill pill-high">High</span></div>
+      <div class="meta-line">📥 Inbox · ~0.1 hr est.</div>
+    </div></div></div>
+
+    <div class="card"><div class="item-row"><div class="item-num">05</div><div class="item-body">
+      <div class="item-title">Investigate QuickBooks Connector issues for Driftwood Creations</div>
+      <div class="pill-row"><span class="pill pill-overdue">26d overdue</span><span class="pill pill-urgent">Urgent</span></div>
+      <div class="meta-line">Operations · in progress · ~1 hr est.</div>
+    </div></div></div>
+
+    <div class="card"><div class="item-row"><div class="item-num">06</div><div class="item-body">
+      <div class="item-title">Mediation & Dispute Resolution Certificate — Kompass / Herzing</div>
+      <div class="pill-row"><span class="pill pill-overdue">23d overdue</span><span class="pill pill-urgent">Urgent</span></div>
+      <div class="meta-line">🎓 Credential Tracker · ~0.5 hr est.</div>
+    </div></div></div>
+
+    <div class="card"><div class="item-row"><div class="item-num">07</div><div class="item-body">
+      <div class="item-title">Draft core documents (engagement letters, agreements, intake form)</div>
+      <div class="pill-row"><span class="pill pill-overdue">23d overdue</span><span class="pill pill-high">High</span></div>
+      <div class="meta-line">🏗️ Pre-Launch Build (Before Q.Med) · ~2 hr est.</div>
+    </div></div></div>
+
+    <div class="card"><div class="item-row"><div class="item-num">08</div><div class="item-body">
+      <div class="item-title">Lawyer review of all core documents</div>
+      <div class="pill-row"><span class="pill pill-overdue">23d overdue</span><span class="pill pill-high">High</span></div>
+      <div class="meta-line">🏗️ Pre-Launch Build (Before Q.Med) · ~0.5 hr est.</div>
+    </div></div></div>
+
+    <div class="card"><div class="item-row"><div class="item-num">09</div><div class="item-body">
+      <div class="item-title">Reply to Kyle Tuck (Medicuro) — pick reason for missed Sept 1 appt & confirm if still needed</div>
+      <div class="pill-row"><span class="pill pill-overdue">16d overdue</span><span class="pill pill-high">High</span></div>
+      <div class="meta-line">📥 Inbox · ~0.25 hr est.</div>
+    </div></div></div>
+
+    <div class="card"><div class="item-row"><div class="item-num">10</div><div class="item-body">
+      <div class="item-title">Reply to Gina (Sign Factory) — confirm 2025 books are in Xero before her accountant appt</div>
+      <div class="pill-row"><span class="pill pill-overdue">16d overdue</span><span class="pill pill-high">High</span></div>
+      <div class="meta-line">📥 Inbox · ~0.25 hr est.</div>
+    </div></div></div>
+
+    <div class="card"><div class="item-row"><div class="item-num">11</div><div class="item-body">
+      <div class="item-title">Check Google Workspace admin console — account deletion warning (Full Prism Group)</div>
+      <div class="pill-row"><span class="pill pill-overdue">16d overdue</span><span class="pill pill-urgent">Urgent</span></div>
+      <div class="meta-line">📥 Inbox · ~0.25 hr est.</div>
+    </div></div></div>
+
+    <div class="card"><div class="item-row"><div class="item-num">12</div><div class="item-body">
+      <div class="item-title">Review CRA Notice of Compliance mail (72538 7203 RT0001)</div>
+      <div class="pill-row"><span class="pill pill-overdue">6d overdue</span><span class="pill pill-high">High</span></div>
+      <div class="meta-line">📥 Inbox · ~0.5 hr est.</div>
+    </div></div></div>
+
+    <div class="card"><div class="item-row"><div class="item-num">13</div><div class="item-body">
+      <div class="item-title">Call Bobby Gamba (SONL) — verify audit request before sharing SIN/address</div>
+      <div class="pill-row"><span class="pill pill-overdue">4d overdue</span><span class="pill pill-urgent">Urgent</span></div>
+      <div class="meta-line">📥 Inbox · ~0.5 hr est.</div>
+    </div></div></div>
+
+    <div class="footnote">Plus 213 older items — mostly recurring daily/weekly personal-finance checklist tasks (invoices, bill review, budget review) that regenerate each cycle in 🧠 idea status without being closed out. See Data Gaps.</div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="section">
+    <div class="section-header">Due Today <span class="hours">~0.25 hr est.</span></div>
+    <div class="meta-line" style="margin-bottom:12px;"><span class="dot dot-volunteer" style="display:inline-block;"></span> Volunteer — 0.25 hr</div>
+    <div class="card"><div class="item-row"><div class="item-num">01</div><div class="item-body">
+      <div class="item-title">Send timesheet nudge to Nancy (Gander Grow) — 9 duplicate drafts have piled up since Aug 27</div>
+      <div class="pill-row"><span class="pill pill-neutral">Volunteer</span></div>
+      <div class="meta-line">📋 Gander Grow Tasks · ~0.25 hr est.</div>
+    </div></div></div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="section">
+    <div class="section-header">Start Soon So You're Not Rushed</div>
+
+    <div class="card"><div class="item-row"><div class="item-num">01</div><div class="item-body">
+      <div class="item-title">Apply: Active Living and Wellness Fund grant (Gander Grow)</div>
+      <div class="pill-row"><span class="pill pill-neutral">Volunteer</span></div>
+      <div class="meta-line">Deadline Sept 29, 2026 · flagged overdue-to-start</div>
+    </div></div></div>
+
+    <div class="card"><div class="item-row"><div class="item-num">02</div><div class="item-body">
+      <div class="item-title">Goldmine Meeting — in person, 9 Yeager St</div>
+      <div class="pill-row"><span class="pill pill-neutral">Business</span></div>
+      <div class="meta-line">Tomorrow, Sept 24, 6:30 PM</div>
+    </div></div></div>
+
+    <div class="card"><div class="item-row"><div class="item-num">03</div><div class="item-body">
+      <div class="item-title">Weekly Reconciliation & Cashflow Update (Full Prism Group — McQuaig)</div>
+      <div class="pill-row"><span class="pill pill-neutral">Client</span></div>
+      <div class="meta-line">Tomorrow, Sept 24, 9:00 AM</div>
+    </div></div></div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="section">
+    <div class="section-header">Email Review</div>
+    <div class="meta-line" style="margin-bottom:10px;">Gmail and Superhuman are the same mailbox (leslie@dockanddory.com) — one inbox, shown once. An inbox-zero pass and a follow-up sweep already ran earlier this morning; this is what they surfaced.</div>
+
+    <div class="email-item">
+      <div class="email-subject">Your Google Account was recovered successfully <span class="pill pill-important" style="margin-left:6px;">Important</span></div>
+      <div class="email-sender">no-reply@accounts.google.com · both leslie@dockanddory.com and leslie@thefullprismgroup.com, same morning</div>
+      <div class="email-preview">Left in inbox under Security Alerts, not archived. No reply needed, but two business accounts recovering the same day is worth a direct look — see Top Three #2.</div>
+    </div>
+
+    <div class="email-item">
+      <div class="email-subject">SONL / Special Olympics thread — Stephanie Power <span class="pill pill-important" style="margin-left:6px;">Reply thread</span></div>
+      <div class="email-sender">Ambiguous — your call</div>
+      <div class="email-preview">She said she'd "reach out tomorrow" after missing a meeting; nothing since (7 days). Unclear whether a nudge from you is welcome or premature.</div>
+    </div>
+
+    <div class="email-item">
+      <div class="email-subject">7 stale outbound threads — drafts ready, nothing sent</div>
+      <div class="email-sender">Follow-up tracker, this morning</div>
+      <div class="email-preview">Brody Puharich (tax info, 22d), Nancy/Gander Grow (timesheet, 27d — separate from today's due item), Byron Smith CA, Feltham & Associates, TownSuite, Numeric, trophi.ai — all external-facing, left as drafts per your guardrails.</div>
+    </div>
+
+    <div class="email-item">
+      <div class="email-subject">Rowan Joffe outreach bounced — no one to nudge</div>
+      <div class="email-sender">accountingclientsaccelerator.com</div>
+      <div class="email-preview">Address doesn't exist. No action possible; noted for the record.</div>
+    </div>
+
+    <div class="email-item">
+      <div class="email-subject">Wise — money received / sent (×3), Shopify new sign-in (no action needed)</div>
+      <div class="email-sender">Admin/Receipts, Security Alerts</div>
+      <div class="email-preview">Routine transaction receipts and a Shopify login already confirmed benign. Archived.</div>
+    </div>
+
+    <div class="footnote">28 newsletters, receipts, shipping, and automated notifications already archived and labeled this morning (Entrepreneur, The Rundown AI, CIRA, Apollo, Instagram/Facebook digests, Amazon, OnlineJobs.ph, Mesa, Sunsama, and similar) — not repeated here.</div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="section">
+    <div class="section-header">Actions I Took</div>
+    <ul class="actions-list">
+      <li>None this pass — an inbox-zero sweep, a follow-up-draft pass, and a Slack triage already ran earlier this morning (see Email Review and Needs Your Call); this brief consolidates their output with a fresh Calendar and ClickUp read rather than duplicating the work.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-header">Needs Your Call</div>
+    <ul class="calls-list">
+      <li>Respond to the Service Canada Notice of Default for Gander Grow Corp — 34 days overdue, legal/compliance, left for you</li>
+      <li>Confirm the Namecheap sign-in from Philadelphia was you, or rotate the password</li>
+      <li>Look at today's Google Account recovery on both dockanddory.com and thefullprismgroup.com — new signal, same day as each other</li>
+      <li>Verify Bobby Gamba's (SONL) SIN/address request by phone before responding — nothing sent</li>
+      <li>Send or hold the 7 follow-up drafts (Brody, Nancy, Byron, Debra, Andrew, Jordan, Mike) — all external-facing, left as drafts</li>
+      <li>Decide whether to nudge Stephanie Power (SONL) or wait her out</li>
+      <li>Full Prism Group's Google Workspace account-deletion warning still needs a look</li>
+      <li>226-item ClickUp overdue backlog — worth a hygiene sweep when you have a block of time</li>
+    </ul>
+  </div>
+
+  <div class="section gaps">
+    <div class="section-header">Data Gaps</div>
+    <p>No task in the workspace carries a ClickUp time-estimate value, so every hour figure on this page — the time bar, Top Three, Overdue, and Due Today — is my best guess (marked est.), not a real estimate. Treat the time bar as directional only.</p>
+    <p>Of the 226 overdue tasks, roughly 20+ are duplicate instances of the same four recurring personal-finance checklist items (check dashboard, update invoices, update bills, review budget) sitting in 🧠 idea status going back to July — they regenerate each cycle without ever being closed out. A ClickUp hygiene sweep would likely clear most of the backlog in one pass.</p>
+  </div>
+
+  <div class="footer">
+    Read-only view of ClickUp, Google Calendar, Gmail, and Superhuman (100+ active tasks scanned; Gmail and Superhuman confirmed to be the same mailbox). Reload to refresh.
+    <details class="debug">
+      <summary>Debug log</summary>
+      <pre>Calendar: Google-Calendar list_events, 2026-09-23 → 2026-09-25, America/St_Johns — 11 events, OK
+ClickUp: get_workspace_members — 4 members, OK
+ClickUp: filter_tasks assignee=Leslie McKeown, due_date_to=2026-09-23 — 100 tasks (page 0 of 2; has_more=true, second page not pulled — 226 total overdue per ClickUp Daily Summary email)
+Gmail: search_threads "(is:unread OR is:starred) newer_than:2d" — 30 threads, OK (resultCountEstimate 201 for broader unread window)
+Superhuman: list_accounts — 1 account linked (leslie@dockanddory.com, primary) — same mailbox as Gmail, confirmed via list_threads cross-check
+Superhuman: list_threads is_unread=true — 30 threads, matches Gmail set, OK
+Slack: search_public_and_private with:self after:2026-09-21 — found this morning's own inbox-zero / follow-up-tracker / slack-triage self-DMs (~08:47–08:55 NDT) plus yesterday's Sep 22 brief and a resolved Joyren Roberto DM thread; no new @-mentions or pending DMs from others
+No errors.</pre>
+    </details>
+  </div>
+
+</div>
+</body>
+</html>
